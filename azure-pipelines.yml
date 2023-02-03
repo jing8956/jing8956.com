@@ -1,0 +1,51 @@
+# Docker
+# Build a Docker image
+# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+
+trigger:
+- main
+
+resources:
+- repo: self
+
+variables:
+  containerRegistry: 'jing8956 - Docker'
+  repository: 'jing8956/jing8956.com'
+  vmImageName: 'ubuntu-latest'
+  tag: '$(Build.BuildId)'
+
+stages:
+- stage: Build
+  displayName: Build image
+  jobs:
+  - job: Build
+    displayName: Build
+    pool:
+      vmImage: $(vmImageName)
+    steps:
+    - task: Docker@2
+      inputs:
+        containerRegistry: '$(containerRegistry)'
+        repository: '$(repository)'
+        command: 'buildAndPush'
+        Dockerfile: '**/Dockerfile'
+        tags: '$(tag)'
+
+# - stage: Deploy
+#   displayName: Deploy stage
+#   dependsOn: Build
+#   jobs:
+#   - deployment: Deploy
+#     displayName: Deploy
+#     pool:
+#       vmImage: $(vmImageName)
+#     strategy:
+#       runOnce:
+#         deploy:
+#           steps:
+#           - task: AzureCLI@2
+#             inputs:
+#               azureSubscription: 'jing8956(935509fc-263e-48cf-9fc7-6d4eeeec40ee)'
+#               scriptType: 'pscore'
+#               scriptLocation: 'inlineScript'
+#               inlineScript: 'az containerapp update -n jing8956 -g jing8956 --image jing8956/jing8956.com:$(tag)'
