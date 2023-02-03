@@ -30,7 +30,7 @@ stages:
         key: 'npm | "$(Agent.OS)" | ClientApp/package-lock.json'
         restoreKeys: |
            npm | "$(Agent.OS)"
-        path: $(npm_config_cache)
+        path: $(npmConfigcache)
       displayName: Cache npm
 
     - task: CmdLine@2
