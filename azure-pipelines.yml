@@ -41,8 +41,7 @@ stages:
       condition: ne(variables.CACHE_RESTORED, true)
       inputs:
         command: 'restore'
-        feedsToUse: 'config'
-        nugetConfigPath: '$(Build.SourcesDirectory)/nuget.config'
+        feedsToUse: 'select'
 
     - task: DotNetCoreCLI@2
       displayName: 'dotnet publish'
