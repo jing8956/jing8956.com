@@ -42,8 +42,7 @@ stages:
       inputs:
         command: 'restore'
         feedsToUse: 'config'
-        nugetConfigPath: 'nuget.config'
-        # nugetConfigPath: '$(Build.SourcesDirectory)'
+        nugetConfigPath: '$(Build.SourcesDirectory)/nuget.config'
 
     - task: DotNetCoreCLI@2
       displayName: 'dotnet publish'
