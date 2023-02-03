@@ -41,13 +41,14 @@ stages:
       condition: ne(variables.CACHE_RESTORED, true)
       inputs:
         command: 'restore'
+        feedsToUse: 'select'
 
     - task: DotNetCoreCLI@2
       displayName: 'dotnet publish'
       inputs:
         command: 'publish'
         publishWebProjects: true
-        arguments: '-c Release -o $(Build.ArtifactStagingDirectory) /p:UseAppHost=false'
+        arguments: '-c Release -o $(Build.ArtifactStagingDirectory) --no-restore /p:UseAppHost=false'
         zipAfterPublish: false
         modifyOutputPath: false
 
