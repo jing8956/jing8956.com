@@ -51,6 +51,7 @@ stages:
     displayName: Deploy
     pool:
       vmImage: $(vmImageName)
+    environment: Default
     strategy:
       runOnce:
         deploy:
