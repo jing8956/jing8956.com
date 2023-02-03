@@ -14,7 +14,7 @@ variables:
   vmImageName: 'ubuntu-latest'
   tag: '$(Build.BuildNumber)'
   nugetPackages: $(Pipeline.Workspace)/.nuget/packages
-  npmConfigcache: $(Pipeline.Workspace)/.npm
+  npmConfigcache: $(Pipeline.Workspace)/ClientApp/.npm
 
 stages:
 - stage: Build
