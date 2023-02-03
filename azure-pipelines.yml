@@ -43,21 +43,21 @@ stages:
         Dockerfile: '$(Build.ArtifactStagingDirectory)/Dockerfile'
         tags: '$(tag)'
 
-# - stage: Deploy
-#   displayName: Deploy stage
-#   dependsOn: Build
-#   jobs:
-#   - deployment: Deploy
-#     displayName: Deploy
-#     pool:
-#       vmImage: $(vmImageName)
-#     strategy:
-#       runOnce:
-#         deploy:
-#           steps:
-#           - task: AzureCLI@2
-#             inputs:
-#               azureSubscription: 'jing8956(935509fc-263e-48cf-9fc7-6d4eeeec40ee)'
-#               scriptType: 'pscore'
-#               scriptLocation: 'inlineScript'
-#               inlineScript: 'az containerapp update -n jing8956 -g jing8956 --image jing8956/jing8956.com:$(tag)'
+- stage: Deploy
+  displayName: Deploy stage
+  dependsOn: Build
+  jobs:
+  - deployment: Deploy
+    displayName: Deploy
+    pool:
+      vmImage: $(vmImageName)
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - task: AzureCLI@2
+            inputs:
+              azureSubscription: 'jing8956(935509fc-263e-48cf-9fc7-6d4eeeec40ee)'
+              scriptType: 'pscore'
+              scriptLocation: 'inlineScript'
+              inlineScript: 'az containerapp update -n jing8956 -g jing8956 --image jing8956/jing8956.com:$(tag)'
