@@ -61,4 +61,6 @@ stages:
               azureSubscription: 'jing8956(935509fc-263e-48cf-9fc7-6d4eeeec40ee)'
               scriptType: 'pscore'
               scriptLocation: 'inlineScript'
-              inlineScript: 'az containerapp update -n jing8956 -g jing8956 --image jing8956/jing8956.com:$(tag)'
+              inlineScript: |
+                az config set extension.use_dynamic_install=yes_without_prompt
+                az containerapp update -n jing8956 -g jing8956 --image jing8956/jing8956.com:$(tag)
