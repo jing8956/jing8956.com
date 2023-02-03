@@ -10,9 +10,9 @@
       },
       "Microsoft.AspNetCore.SpaProxy": {
         "type": "Direct",
-        "requested": "[7.0.1, )",
-        "resolved": "7.0.1",
-        "contentHash": "0XrsQFSpLTWhdvTiFPHmk9XNJrH829+U7X1RI6rnEmKcglr+kom4oxEmpOOoZUG6PWGOUT05f27R8f2Rezi2Bg=="
+        "requested": "[7.0.2, )",
+        "resolved": "7.0.2",
+        "contentHash": "Kub0nFlzMPwz6DMs6MaK0ViWR8oj5OEpKAyOqs9gxey5f6rqhYZc285dsc3c5WJLvy6HS9kjinei4BmloPvIdA=="
       }
     }
   }
