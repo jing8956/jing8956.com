@@ -12,7 +12,8 @@ variables:
   containerRegistry: 'jing8956 - Docker'
   repository: 'jing8956/jing8956.com'
   vmImageName: 'ubuntu-latest'
-  tag: '$(Date:yyyyMMdd)$(Rev:.r)'
+  tag: '$(Build.BuildNumber)'
+  NUGET_PACKAGES: $(Pipeline.Workspace)/.nuget/packages
 
 stages:
 - stage: Build
@@ -24,10 +25,25 @@ stages:
       vmImage: $(vmImageName)
     steps:
     - task: UseDotNet@2
+      displayName: 'Use .Net 7.x'
       inputs:
         version: '7.x'
 
+    - task: Cache@2
+      displayName: 'NuGet Cache'
+      inputs:
+        key: 'nuget | "$(Agent.OS)" | **/packages.lock.json,!**/bin/**,!**/obj/**'
+        path: '$(NUGET_PACKAGES)'
+        cacheHitVar: 'CACHE_RESTORED'
+
     - task: DotNetCoreCLI@2
+      displayName: 'dotnet restore'
+      condition: ne(variables.CACHE_RESTORED, true)
+      inputs:
+        command: 'restore'
+
+    - task: DotNetCoreCLI@2
+      displayName: 'dotnet publish'
       inputs:
         command: 'publish'
         publishWebProjects: true
@@ -36,6 +52,7 @@ stages:
         modifyOutputPath: false
 
     - task: Docker@2
+      displayName: 'docker buildAndPush'
       inputs:
         containerRegistry: '$(containerRegistry)'
         repository: '$(repository)'
@@ -57,6 +74,7 @@ stages:
         deploy:
           steps:
           - task: AzureCLI@2
+            displayName: 'Update azure container app revision'
             inputs:
               azureSubscription: 'jing8956(935509fc-263e-48cf-9fc7-6d4eeeec40ee)'
               scriptType: 'pscore'
