@@ -34,6 +34,7 @@ stages:
       displayName: Cache npm
 
     - task: CmdLine@2
+      displayName: 'npm ci'
       inputs:
         script: 'npm ci'
         workingDirectory: 'ClientApp'
@@ -62,7 +63,7 @@ stages:
       inputs:
         command: 'publish'
         publishWebProjects: true
-        arguments: '-c Release -o $(Build.ArtifactStagingDirectory) --no-restore /p:UseAppHost=false'
+        arguments: '-c Release -o $(Build.ArtifactStagingDirectory) /p:UseAppHost=false'
         zipAfterPublish: false
         modifyOutputPath: false
 
