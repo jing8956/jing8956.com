@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net7.0": {
+      "FSharp.Core": {
+        "type": "Direct",
+        "requested": "[7.0.0, )",
+        "resolved": "7.0.0",
+        "contentHash": "xPww0dhsH7o373ZNFY1Y08WRsJJUUzqGk0AIUxxUxSJkWqul0UwCBXg6UmqJX76VdiSvvEXn4SYwX8lYQaZzuQ=="
+      },
+      "Microsoft.AspNetCore.SpaProxy": {
+        "type": "Direct",
+        "requested": "[7.0.1, )",
+        "resolved": "7.0.1",
+        "contentHash": "0XrsQFSpLTWhdvTiFPHmk9XNJrH829+U7X1RI6rnEmKcglr+kom4oxEmpOOoZUG6PWGOUT05f27R8f2Rezi2Bg=="
+      }
+    }
+  }
+}
