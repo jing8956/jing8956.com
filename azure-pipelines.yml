@@ -42,7 +42,6 @@ stages:
       inputs:
         command: 'restore'
         feedsToUse: 'config'
-        nugetConfigPath: '/'
 
     - task: DotNetCoreCLI@2
       displayName: 'dotnet publish'
