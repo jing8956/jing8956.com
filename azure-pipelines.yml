@@ -23,12 +23,24 @@ stages:
     pool:
       vmImage: $(vmImageName)
     steps:
+    - task: UseDotNet@2
+      inputs:
+        version: '7.x'
+
+    - task: DotNetCoreCLI@2
+      inputs:
+        command: 'publish'
+        publishWebProjects: true
+        arguments: '-c Release -o $(Build.ArtifactStagingDirectory) /p:UseAppHost=false'
+        zipAfterPublish: false
+        modifyOutputPath: false
+
     - task: Docker@2
       inputs:
         containerRegistry: '$(containerRegistry)'
         repository: '$(repository)'
         command: 'buildAndPush'
-        Dockerfile: '**/Dockerfile'
+        Dockerfile: '$(Build.ArtifactStagingDirectory)/Dockerfile'
         tags: '$(tag)'
 
 # - stage: Deploy
