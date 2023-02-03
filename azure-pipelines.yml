@@ -12,7 +12,7 @@ variables:
   containerRegistry: 'jing8956 - Docker'
   repository: 'jing8956/jing8956.com'
   vmImageName: 'ubuntu-latest'
-  tag: '$(Build.BuildId)'
+  tag: '$(Date:yyyyMMdd)$(Rev:.r)'
 
 stages:
 - stage: Build
