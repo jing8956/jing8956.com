@@ -13,7 +13,8 @@ variables:
   repository: 'jing8956/jing8956.com'
   vmImageName: 'ubuntu-latest'
   tag: '$(Build.BuildNumber)'
-  NUGET_PACKAGES: $(Pipeline.Workspace)/.nuget/packages
+  nugetPackages: $(Pipeline.Workspace)/.nuget/packages
+  npmConfigcache: $(Pipeline.Workspace)/.npm
 
 stages:
 - stage: Build
@@ -24,6 +25,19 @@ stages:
     pool:
       vmImage: $(vmImageName)
     steps:
+    - task: Cache@2
+      inputs:
+        key: 'npm | "$(Agent.OS)" | ClientApp/package-lock.json'
+        restoreKeys: |
+           npm | "$(Agent.OS)"
+        path: $(npm_config_cache)
+      displayName: Cache npm
+
+    - task: CmdLine@2
+      inputs:
+        script: 'npm ci'
+        workingDirectory: 'ClientApp'
+
     - task: UseDotNet@2
       displayName: 'Use .Net 7.x'
       inputs:
@@ -33,7 +47,7 @@ stages:
       displayName: 'NuGet Cache'
       inputs:
         key: 'nuget | "$(Agent.OS)" | **/packages.lock.json,!**/bin/**,!**/obj/**'
-        path: '$(NUGET_PACKAGES)'
+        path: '$(nugetPackages)'
         cacheHitVar: 'CACHE_RESTORED'
 
     - task: DotNetCoreCLI@2
