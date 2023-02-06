@@ -20,6 +20,12 @@
       "purpose": "any"
     },
     {
+      "src": "assets/icons/icon-44x44.webp",
+      "sizes": "44x44",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
       "src": "assets/icons/icon-64x64.webp",
       "sizes": "64x64",
       "type": "image/webp",
@@ -82,6 +88,12 @@
     {
       "src": "assets/icons/icon-32x32.png",
       "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-44x44.png",
+      "sizes": "44x44",
       "type": "image/png",
       "purpose": "any"
     },
