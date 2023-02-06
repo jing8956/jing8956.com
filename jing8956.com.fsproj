@@ -24,28 +24,11 @@
   </ItemGroup>
   
   <ItemGroup>
-    <None Include="ClientApp\src\app\app.component.html" />
-    <None Include="ClientApp\src\app\app.component.scss" />
-    <None Include="ClientApp\src\app\app.component.spec.ts" />
-    <None Include="ClientApp\src\app\app.component.ts" />
-    <None Include="ClientApp\src\app\app.module.ts" />
-    <None Include="ClientApp\src\app\app-routing.module.ts" />
-    <None Include="ClientApp\src\assets\.gitkeep" />
-    <None Include="ClientApp\src\favicon.ico" />
-    <None Include="ClientApp\src\index.html" />
-    <None Include="ClientApp\src\main.ts" />
-    <None Include="ClientApp\src\styles.scss" />
-    <None Include="ClientApp\.editorconfig" />
-    <None Include="ClientApp\.gitignore" />
-    <None Include="ClientApp\angular.json" />
-    <None Include="ClientApp\aspnetcore-https.js" />
-    <None Include="ClientApp\package.json" />
-    <None Include="ClientApp\package-lock.json" />
-    <None Include="ClientApp\proxy.conf.js" />
-    <None Include="ClientApp\README.md" />
-    <None Include="ClientApp\tsconfig.json" />
-    <None Include="ClientApp\tsconfig.app.json" />
-    <None Include="ClientApp\tsconfig.spec.json" />
+    <None Include="ClientApp\src\app\*" />
+    <None Include="ClientApp\src\assets\icons\*" />
+    <None Include="ClientApp\src\assets\*" />
+    <None Include="ClientApp\src\*" />
+    <None Include="ClientApp\*" />
   </ItemGroup>
   
   <ItemGroup>
@@ -63,6 +46,7 @@
     <None Include="azure-pipelines.yml" />
     <None Include="Dockerfile" CopyToOutputDirectory="PreserveNewest" />
     <None Include=".dockerignore" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="packages.lock.json" />
   </ItemGroup>
 
   <Target Name="DebugEnsureNodeEnv" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(SpaRoot)node_modules') ">
