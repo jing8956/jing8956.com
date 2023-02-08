@@ -14,7 +14,7 @@ type TestController (logger : ILogger<TestController>) =
     inherit ControllerBase()
 
     [<HttpGet("headers")>]
-    member this.Get() = this.Request.Headers.ToDictionary((fun kv -> kv.Key), (fun kv -> kv.Value))
+    member this.GetHeaders() = this.Request.Headers.ToDictionary((fun kv -> kv.Key), (fun kv -> kv.Value))
 
 [<ApiController>]
 [<Route("[controller]")>]

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpEvent, HttpResponse } from '@angular/common/http';
 import { Observable, of, map, catchError } from 'rxjs';
 
 const imageUrl = 'https://i.moeacg.cn/img-bg.php';
@@ -17,7 +17,7 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     if (localStorage.getItem('settings.disableWallpaper') === null) {
-      this.http.get<HttpResponse<Blob>>(imageUrl)
+      this.http.get<HttpResponse<ArrayBuffer>>(imageUrl)
         .pipe(
           map(response => response.url),
           catchError((err, _caught) => {
