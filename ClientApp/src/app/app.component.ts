@@ -17,7 +17,7 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     if (localStorage.getItem('settings.disableWallpaper') === null) {
-      this.http.get<HttpResponse<ArrayBuffer>>(imageUrl)
+      this.http.get(imageUrl, { observe: "response", responseType: "blob" })
         .pipe(
           map(response => response.url),
           catchError((err, _caught) => {
