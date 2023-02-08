@@ -20,7 +20,11 @@ export class AppComponent implements OnInit {
       this.http.get<HttpResponse<undefined>>(imageUrl)
         .pipe(
           map(response => response.url),
-          catchError((_err, _caught) => of(fallbackImage))
+          catchError((err, _caught) => {
+            // TODO: send the error to remote logging infrastructure
+            console.error(err); // log to console instead
+            return of(fallbackImage)
+          })
         ).subscribe(url => this.backgroundImage = `url(${url})`);
     }
   }
