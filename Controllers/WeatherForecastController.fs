@@ -1,4 +1,4 @@
-﻿namespace jing8956.com.Controllers
+namespace jing8956.com.Controllers
 
 open System
 open System.Collections.Generic

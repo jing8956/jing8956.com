@@ -1,10 +1,28 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { HttpClient, HttpResponse } from '@angular/common/http';
+import { Observable, of, map, catchError } from 'rxjs';
+
+const imageUrl = 'https://i.moeacg.cn/img-bg.php';
+const fallbackImage = '/assets/热度似乎过了，那就来点win11娘.webp';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
-  title = 'jing8956.com';
+export class AppComponent implements OnInit {
+  backgroundImage: string | null = null;
+
+  constructor(private http: HttpClient) { }
+
+  ngOnInit(): void {
+    if (localStorage.getItem('settings.disableWallpaper') === null) {
+      this.http.get<HttpResponse<undefined>>(imageUrl)
+        .pipe(
+          map(response => response.url),
+          catchError((_err, _caught) => of(fallbackImage))
+        ).subscribe(url => this.backgroundImage = `url(${url})`);
+    }
+  }
+
 }
