@@ -17,7 +17,6 @@ type TestController (logger : ILogger<TestController>) =
     [<HttpGet("headers")>]
     member this.GetHeaders() =
       task {
-        this.Response.StatusCode <- 200
         this.Response.Headers.ContentType <- "text/plain; charset=utf-8"
         let writer = this.Response.BodyWriter
         let encoding = System.Text.Encoding.UTF8
