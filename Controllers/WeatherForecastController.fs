@@ -19,7 +19,8 @@ type TestController (logger : ILogger<TestController>) =
       task {
         this.Response.StatusCode <- 200
         this.Response.Headers.ContentType <- "text/plain; charset=utf-8"
-        let writer = new StreamWriter(this.Response.Body, System.Text.Encoding.UTF8, leaveOpen=true)
+        use body = this.Response.Body
+        use writer = new StreamWriter(body, System.Text.Encoding.UTF8, leaveOpen=true)
         do! writer.WriteLineAsync($":scheme: {this.Request.Scheme}")
         do! writer.WriteLineAsync($":host: {this.Request.Host}")
         do! writer.WriteLineAsync($":remoteIpAddress: {this.HttpContext.Connection.RemoteIpAddress}")
