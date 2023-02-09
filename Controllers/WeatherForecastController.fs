@@ -7,6 +7,7 @@ open System.Threading.Tasks
 open Microsoft.AspNetCore.Mvc
 open Microsoft.Extensions.Logging
 open jing8956.com
+open System.IO
 
 [<ApiController>]
 [<Route("api/[controller]")>]
@@ -14,7 +15,16 @@ type TestController (logger : ILogger<TestController>) =
     inherit ControllerBase()
 
     [<HttpGet("headers")>]
-    member this.GetHeaders() = this.Request.Headers.ToDictionary((fun kv -> kv.Key), (fun kv -> kv.Value))
+    member this.GetHeaders() =
+      task {
+        this.Response.StatusCode <- 200
+        this.Response.Headers.ContentType <- "text/plain; charset=utf-8"
+        let writer = new StreamWriter(this.Response.Body, System.Text.Encoding.UTF8, leaveOpen=true)
+        do! writer.WriteLineAsync($"RemoteIpAddress: {this.HttpContext.Connection.RemoteIpAddress}")
+        for kv in this.Request.Headers do
+          do! writer.WriteLineAsync($"{kv.Key}: {kv.Value}")
+        do! writer.FlushAsync()
+      }
 
 [<ApiController>]
 [<Route("[controller]")>]
