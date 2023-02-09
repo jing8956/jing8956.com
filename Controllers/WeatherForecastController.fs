@@ -19,14 +19,17 @@ type TestController (logger : ILogger<TestController>) =
       task {
         this.Response.StatusCode <- 200
         this.Response.Headers.ContentType <- "text/plain; charset=utf-8"
-        use body = this.Response.Body
-        use writer = new StreamWriter(body, System.Text.Encoding.UTF8, leaveOpen=true)
-        do! writer.WriteLineAsync($":scheme: {this.Request.Scheme}")
-        do! writer.WriteLineAsync($":host: {this.Request.Host}")
-        do! writer.WriteLineAsync($":remoteIpAddress: {this.HttpContext.Connection.RemoteIpAddress}")
-        for kv in this.Request.Headers do
-          do! writer.WriteLineAsync($"{kv.Key}: {kv.Value}")
-        do! writer.FlushAsync()
+        let writer = this.Response.BodyWriter
+        let encoding = System.Text.Encoding.UTF8
+        let write (s: string) = s |> encoding.GetBytes |> fun a -> a.AsMemory() |>  writer.WriteAsync |> fun t -> t.AsTask() :> Task
+
+        do! write $":scheme: {this.Request.Scheme}\n"
+        do! write $":host: {this.Request.Host}\n"
+        do! write $":remoteIpAddress: {this.HttpContext.Connection.RemoteIpAddress}\n"
+        for kv in this.Request.Headers do do! write $"{kv.Key}: {kv.Value}\n"
+
+        do! writer.FlushAsync().AsTask() :> Task
+        do! writer.CompleteAsync().AsTask()
       }
 
 [<ApiController>]
