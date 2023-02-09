@@ -20,7 +20,9 @@ type TestController (logger : ILogger<TestController>) =
         this.Response.StatusCode <- 200
         this.Response.Headers.ContentType <- "text/plain; charset=utf-8"
         let writer = new StreamWriter(this.Response.Body, System.Text.Encoding.UTF8, leaveOpen=true)
-        do! writer.WriteLineAsync($"RemoteIpAddress: {this.HttpContext.Connection.RemoteIpAddress}")
+        do! writer.WriteLineAsync($":scheme: {this.Request.Scheme}")
+        do! writer.WriteLineAsync($":host: {this.Request.Host}")
+        do! writer.WriteLineAsync($":remoteIpAddress: {this.HttpContext.Connection.RemoteIpAddress}")
         for kv in this.Request.Headers do
           do! writer.WriteLineAsync($"{kv.Key}: {kv.Value}")
         do! writer.FlushAsync()

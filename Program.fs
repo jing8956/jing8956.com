@@ -1,6 +1,10 @@
 namespace jing8956.com
 
+open System.Net
+
 #nowarn "20"
+
+open Microsoft.AspNetCore.HttpOverrides
 open System
 open System.Collections.Generic
 open System.IO
@@ -34,7 +38,13 @@ module Program =
         builder.Services.AddHttpClient()
         builder.Services.AddHealthChecks()
 
+        builder.Services.Configure(fun (options: ForwardedHeadersOptions) ->
+            options.KnownNetworks.Add(IPNetwork(IPAddress.Parse("10.0.0.0"), 8)) |> ignore
+        )
+
         let app = builder.Build()
+
+        app.UseForwardedHeaders()
 
         app.UseStaticFiles()
         app.UseRouting()
