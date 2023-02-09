@@ -39,6 +39,7 @@ module Program =
         builder.Services.AddHealthChecks()
 
         builder.Services.Configure(fun (options: ForwardedHeadersOptions) ->
+            options.ForwardLimit <- 2
             options.KnownNetworks.Add(IPNetwork(IPAddress.Parse("::"), 0)) |> ignore
         )
 
