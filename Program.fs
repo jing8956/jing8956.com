@@ -39,7 +39,7 @@ module Program =
         builder.Services.AddHealthChecks()
 
         builder.Services.Configure(fun (options: ForwardedHeadersOptions) ->
-            options.KnownNetworks.Add(IPNetwork(IPAddress.Parse("10.0.0.0"), 8)) |> ignore
+            options.KnownNetworks.Add(IPNetwork(IPAddress.Parse("0.0.0.0"), 0)) |> ignore
         )
 
         let app = builder.Build()
