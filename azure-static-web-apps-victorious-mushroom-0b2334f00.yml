@@ -32,7 +32,7 @@ stages:
       displayName: Cache npm
 
     - task: CmdLine@2
-      displayName: 'npm ci'
+      displayName: 'Build'
       inputs:
         script: |
           npm ci
