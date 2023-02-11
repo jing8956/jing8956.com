@@ -38,6 +38,9 @@ module Program =
         builder.Services.AddHttpClient()
         builder.Services.AddHealthChecks()
 
+        builder.Services.AddCors(fun options ->
+            options.AddDefaultPolicy(fun policy -> policy.WithOrigins("https://www.jing8956.com") |> ignore)
+        )
         builder.Services.Configure(fun (options: ForwardedHeadersOptions) ->
             options.ForwardLimit <- 2
             options.KnownNetworks.Add(IPNetwork(IPAddress.Parse("::"), 0)) |> ignore
@@ -50,6 +53,7 @@ module Program =
 
         if builder.Environment.IsProduction() |> not then app.UseStaticFiles() |> ignore
         app.UseRouting()
+        if builder.Environment.IsProduction() then app.UseCors() |> ignore
         app.UseAuthentication()
         app.UseAuthorization()
         app.MapControllers()
