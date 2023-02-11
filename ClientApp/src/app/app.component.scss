@@ -35,9 +35,9 @@
   }
 
   a:not(.navbar-brand) {
-    display: block;
+    display: flex;
     height: 32px;
-    line-height: 32px;
+    align-items: center;
     margin: 2px 0;
     margin-left: 5px;
     padding: 0 15px;
