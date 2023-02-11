@@ -29,19 +29,8 @@
   <ItemGroup>
     <None Include="Properties\launchSettings.json" />
   </ItemGroup>
-  
-  <ItemGroup>
-    <None Include="ClientApp\src\environments\*" />
-    <None Include="ClientApp\src\app\home\*" />
-    <None Include="ClientApp\src\app\about\*" />
-    <None Include="ClientApp\src\app\friends\*" />
-    <None Include="ClientApp\src\app\not-found\*" />
-    <None Include="ClientApp\src\app\*" />
-    <None Include="ClientApp\src\assets\icons\*" />
-    <None Include="ClientApp\src\assets\*" />
-    <None Include="ClientApp\src\*" />
-    <None Include="ClientApp\*" />
-  </ItemGroup>
+
+  <Import Project="$(SpaRoot)\ClientApp.targets" />
   
   <ItemGroup>
     <Compile Include="Services\CosmosDbContainerFactory.fs" />
