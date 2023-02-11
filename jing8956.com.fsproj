@@ -3,12 +3,15 @@
   <PropertyGroup>
     <TargetFramework>net7.0</TargetFramework>
     <EnableDefaultItems>false</EnableDefaultItems>
+    
     <SpaRoot>ClientApp\</SpaRoot>
     <SpaProxyServerUrl>https://localhost:44444</SpaProxyServerUrl>
     <SpaProxyLaunchCommand>npm start</SpaProxyLaunchCommand>
+    
     <UserSecretsId>e6929322-cbb9-408d-904a-d67697da7cbc</UserSecretsId>
 
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <IsTransformWebConfigDisabled>true</IsTransformWebConfigDisabled>
   </PropertyGroup>
 
   <ItemGroup>
