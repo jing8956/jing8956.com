@@ -1,9 +1,12 @@
-# Docker
-# Build a Docker image
-# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
-
 trigger:
-- main
+  batch: true
+  branches:
+    include:
+    - main
+  paths:
+    exclude:
+    - ClientApp
+    - azure-static-web-apps-victorious-mushroom-0b2334f00.yml
 
 resources:
 - repo: self
@@ -14,7 +17,6 @@ variables:
   vmImageName: 'ubuntu-latest'
   tag: '$(Build.BuildNumber)'
   NUGET_PACKAGES: $(Pipeline.Workspace)/.nuget/packages
-  npm_config_cache: $(Pipeline.Workspace)/.npm
 
 stages:
 - stage: Build
@@ -25,20 +27,6 @@ stages:
     pool:
       vmImage: $(vmImageName)
     steps:
-    - task: Cache@2
-      inputs:
-        key: 'npm | "$(Agent.OS)" | ClientApp/package-lock.json'
-        restoreKeys: |
-           npm | "$(Agent.OS)"
-        path: $(npm_config_cache)
-      displayName: Cache npm
-
-    - task: CmdLine@2
-      displayName: 'npm ci'
-      inputs:
-        script: 'npm ci'
-        workingDirectory: 'ClientApp'
-
     - task: UseDotNet@2
       displayName: 'Use .Net 7.x'
       inputs:

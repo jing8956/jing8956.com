@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 interface Friend {
   id: string
@@ -8,8 +9,6 @@ interface Friend {
   websiteTitle: string
   summary: string
 }
-
-const friendsUrl = 'api/friends'
 
 @Component({
   selector: 'app-friends',
@@ -22,6 +21,6 @@ export class FriendsComponent implements OnInit {
   friends: Friend[] = []
 
   ngOnInit(): void {
-    this.http.get<Friend[]>(friendsUrl).subscribe(friends => this.friends = friends);
+    this.http.get<Friend[]>(`${environment.apiUrl}/api/friends`).subscribe(friends => this.friends = friends);
   }
 }
