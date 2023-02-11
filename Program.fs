@@ -48,14 +48,14 @@ module Program =
         // app.UseMiddleware<CloudflareForwardedHeadersMiddleware>()
         app.UseForwardedHeaders()
 
-        app.UseStaticFiles()
+        if builder.Environment.IsProduction() |> not then app.UseStaticFiles() |> ignore
         app.UseRouting()
         app.UseAuthentication()
         app.UseAuthorization()
         app.MapControllers()
         app.MapHealthChecks("/healthz");
 
-        app.MapFallbackToFile("index.html")
+        if builder.Environment.IsProduction() |> not then app.MapFallbackToFile("index.html") |> ignore
 
         app.Run()
 
