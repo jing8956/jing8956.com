@@ -72,7 +72,7 @@ stages:
     displayName: Deploy
     pool:
       vmImage: $(vmImageName)
-    environment: Default
+    environment: AzureContainerApps
     strategy:
       runOnce:
         deploy:
