@@ -45,6 +45,7 @@ module Program =
 
         let app = builder.Build()
 
+        // app.UseMiddleware<CloudflareForwardedHeadersMiddleware>()
         app.UseForwardedHeaders()
 
         app.UseStaticFiles()
@@ -52,7 +53,7 @@ module Program =
         app.UseAuthentication()
         app.UseAuthorization()
         app.MapControllers()
-        app.MapHealthChecks("/healthz").RequireHost("*:8080");
+        app.MapHealthChecks("/healthz");
 
         app.MapFallbackToFile("index.html")
 

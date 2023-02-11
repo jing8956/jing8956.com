@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net7.0</TargetFramework>
@@ -44,6 +44,8 @@
     <Compile Include="WeatherForecast.fs" />
     <Compile Include="Controllers\BlobController.fs" />
     <Compile Include="Controllers/WeatherForecastController.fs" />
+    <Compile Include="Controllers\TestController.fs" />
+    <Compile Include="CloudflareForwardedHeadersMiddleware.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 
