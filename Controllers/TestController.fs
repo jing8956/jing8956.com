@@ -19,13 +19,16 @@ type TestController (logger : ILogger<TestController>) =
     [<HttpGet("headers")>]
     member this.GetHeaders() =
       task {
-        let sb = new StringBuilder()
-        let printfn format = kbprintf (fun() -> sb.Append('\n') |> ignore) sb format
+        this.Response.ContentType <- "text/plain; charset=utf-8"
+
+        use writer = new StreamWriter(this.Response.Body, System.Text.Encoding.UTF8, leaveOpen = true)
+        let printfn format = fprintfn writer format
 
         printfn ":scheme: %s" this.Request.Scheme
         printfn ":host: %O" this.Request.Host
         printfn ":remoteIpAddress: %O" this.HttpContext.Connection.RemoteIpAddress
         for kv in this.Request.Headers do printfn $"{kv.Key}: {kv.Value}"
 
-        return this.Content(sb.ToString(), "text/plain")
+        do! this.Response.Body.FlushAsync()
+        do! this.Response.CompleteAsync()
       }
