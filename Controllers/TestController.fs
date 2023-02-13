@@ -30,5 +30,6 @@ type TestController (logger : ILogger<TestController>) =
         for kv in this.Request.Headers do printfn $"{kv.Key}: {kv.Value}"
 
         do! writer.FlushAsync()
+        do! this.Response.Body.FlushAsync()
         do! this.Response.CompleteAsync()
       }
