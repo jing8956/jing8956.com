@@ -29,6 +29,6 @@ type TestController (logger : ILogger<TestController>) =
         printfn ":remoteIpAddress: %O" this.HttpContext.Connection.RemoteIpAddress
         for kv in this.Request.Headers do printfn $"{kv.Key}: {kv.Value}"
 
-        do! this.Response.Body.FlushAsync()
+        do! writer.FlushAsync()
         do! this.Response.CompleteAsync()
       }
