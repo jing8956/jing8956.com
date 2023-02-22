@@ -48,7 +48,7 @@ module Program =
 
         let app = builder.Build()
 
-        // app.UseMiddleware<CloudflareForwardedHeadersMiddleware>()
+        app.UseMiddleware<CloudflareForwardedHeadersMiddleware>()
         app.UseForwardedHeaders()
 
         if builder.Environment.IsProduction() |> not then app.UseStaticFiles() |> ignore
