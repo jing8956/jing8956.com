@@ -11,22 +11,14 @@ variables:
   npm_config_cache: $(Pipeline.Workspace)/.npm
 
 stages:
-- stage: Build
-  displayName: Build and push stage
+- stage: Build And Deploy
+  displayName: Build And Deploy
   jobs:
-  - job: Build
-    displayName: Build
+  - job: BuildAndDeploy
+    displayName: Build And Deploy
     pool:
       vmImage: $(vmImageName)
     steps:
-    - task: Cache@2
-      inputs:
-        key: 'npm | "$(Agent.OS)" | Jing8956/package-lock.json'
-        restoreKeys: |
-           npm | "$(Agent.OS)"
-        path: $(npm_config_cache)
-      displayName: Cache npm
-
     - task: AzureStaticWebApp@0
       inputs:
         app_location: 'Jing8956'
