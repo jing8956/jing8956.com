@@ -1,7 +1,10 @@
 {
+  "platform": {
+    "apiRuntime": "dotnet:6.0"
+  },
   "routes": [
     {
-      "route": "/api"
+      "route": "/api/*"
     },
     {
       "route": "/assets/*.svg",
