@@ -11,7 +11,7 @@ variables:
   npm_config_cache: $(Pipeline.Workspace)/.npm
 
 stages:
-- stage: Build And Deploy
+- stage: BuildAndDeploy
   displayName: Build And Deploy
   jobs:
   - job: BuildAndDeploy
