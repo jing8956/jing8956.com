@@ -1,6 +1,9 @@
 {
   "routes": [
     {
+      "route": "/api"
+    },
+    {
       "route": "/assets/*.svg",
       "headers": {
         "cache-control": "max-age=31536000, immutable"
