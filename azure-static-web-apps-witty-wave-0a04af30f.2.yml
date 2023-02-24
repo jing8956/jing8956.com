@@ -21,43 +21,14 @@ stages:
     steps:
     - task: Cache@2
       inputs:
-        key: 'npm | "$(Agent.OS)" | ClientApp/package-lock.json'
+        key: 'npm | "$(Agent.OS)" | Jing8956/package-lock.json'
         restoreKeys: |
            npm | "$(Agent.OS)"
         path: $(npm_config_cache)
       displayName: Cache npm
 
-    - task: CmdLine@2
-      displayName: 'Build'
+    - task: AzureStaticWebApp@0
       inputs:
-        script: |
-          npm ci
-          npm install
-          npm run build -- --configuration production --output-path $(Build.ArtifactStagingDirectory)
-        workingDirectory: 'ClientApp'
-        
-    - upload: $(Build.ArtifactStagingDirectory)
-      artifact: drop
-
-- stage: Deploy
-  displayName: Deploy stage
-  dependsOn: Build
-  jobs:
-  - deployment: Deploy
-    displayName: Deploy
-    pool:
-      vmImage: $(vmImageName)
-    environment: AzureStaticWebApps
-    strategy:
-      runOnce:
-        deploy:
-          steps:
-          - task: CopyFiles@2
-            inputs:
-              SourceFolder: '$(Pipeline.Workspace)/drop'
-              Contents: '**'
-              TargetFolder: '.'
-
-          - task: AzureStaticWebApp@0
-            inputs:
-              azure_static_web_apps_api_token: '$(deployment_token)'
+        app_location: 'Jing8956'
+        api_location: 'Jing8956.Api'
+        azure_static_web_apps_api_token: '$(deployment_token)'
