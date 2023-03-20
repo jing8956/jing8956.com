@@ -6,7 +6,7 @@
         <div class="col-auto"><img [src]="friend.avatar" [alt]="friend.id + '头像'" height="100" width="100" /></div>
         <div class="col pt-1">
           <h3>{{friend.id}}</h3>
-          <a href=@friend.WebsiteUrl target="_blank">{{friend.websiteTitle}}</a>
+          <a [href]="friend.WebsiteUrl" target="_blank">{{friend.websiteTitle}}</a>
           <p class="mt-1" style="white-space: pre-line;">{{friend.summary}}</p>
         </div>
       </div>
