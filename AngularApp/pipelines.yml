@@ -1,10 +1,10 @@
 trigger:
   branches:
     include:
-    - '*'
+    - main
   paths:
     include:
-    - 'AngularApp'
+    - AngularApp
 
 resources:
 - repo: self
