@@ -12,7 +12,8 @@ resources:
 
 variables:
   vmImageName: 'ubuntu-latest'
-  containerRegistry: 'jing8956 - Docker'
+  dockerRegistryServiceConnection: 'jing8956 - Docker'
+  containerRegistry: docker.io
   repository: 'jing8956/api.jing8956.com'
   tag: '$(Build.BuildNumber)'
   namespace: default
@@ -30,7 +31,7 @@ stages:
     - task: Docker@2
       displayName: 'docker buildAndPush'
       inputs:
-        containerRegistry: '$(containerRegistry)'
+        containerRegistry: '$(dockerRegistryServiceConnection)'
         repository: '$(repository)'
         command: 'buildAndPush'
         Dockerfile: 'WebApi/Dockerfile'
