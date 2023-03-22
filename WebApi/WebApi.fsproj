@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <None Include="Dockerfile" />
+    <None Include="pipelines.yaml" />
   </ItemGroup>
 
   <ItemGroup>

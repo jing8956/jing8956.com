@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: app
-        image: docker.io/jing8956/api.jing8956.com
+        image: index.docker.io/jing8956/api.jing8956.com
         ports:
         - containerPort: 80
         resources:
