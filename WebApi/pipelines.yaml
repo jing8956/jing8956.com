@@ -34,7 +34,7 @@ stages:
         repository: '$(repository)'
         command: 'buildAndPush'
         Dockerfile: 'WebApi/Dockerfile'
-        buildContext: 'WebApi'
+        buildContext: '$(Build.SourcesDirectory)'
         tags: '$(tag)'
 
     - upload: $(manifestsFolder)
