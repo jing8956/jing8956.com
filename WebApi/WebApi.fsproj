@@ -2,11 +2,17 @@
 
   <PropertyGroup>
     <TargetFramework>net7.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
     <UserSecretsId>933e0aa0-ffad-4cd4-9240-2babd2e203cb</UserSecretsId>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
     <DockerfileTag>jing8956.com</DockerfileTag>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Include="Properties/*" />
+    <None Include="Manifests/*" />
+  </ItemGroup>
+  
   <ItemGroup>
     <Compile Include="WeatherForecast.fs" />
     <Compile Include="Controllers/WeatherForecastController.fs" />
@@ -14,6 +20,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="appsettings.json" />
+    <None Include="appsettings.Development.json" />
     <None Include="Dockerfile" />
     <None Include="pipelines.yaml" />
   </ItemGroup>

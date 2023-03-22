@@ -23,5 +23,7 @@ spec:
           limits:
             memory: 256Mi
         envFrom:
+        - configMapRef:
+            name: api.jing8956.com
         - secretRef:
             name: api.jing8956.com
