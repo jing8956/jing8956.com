@@ -6,7 +6,6 @@ resources:
 
 variables:
   vmImageName: 'ubuntu-latest'
-  # npm_config_cache: $(Pipeline.Workspace)/.npm
 
 stages:
 - stage: BuildAndDeploy
@@ -20,6 +19,5 @@ stages:
     - task: AzureStaticWebApp@0
       inputs:
         app_location: 'Jing8956'
-        api_location: 'Jing8956.Api'
         azure_static_web_apps_api_token: '$(deployment_token)'
         production_branch: main
