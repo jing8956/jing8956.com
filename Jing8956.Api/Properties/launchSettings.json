@@ -1,9 +1,0 @@
-{
-  "profiles": {
-    "Jing8956.Api": {
-      "commandName": "Project",
-      "commandLineArgs": "--port 7165",
-      "launchBrowser": false
-    }
-  }
-}

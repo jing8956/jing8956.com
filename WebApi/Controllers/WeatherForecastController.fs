@@ -1,16 +1,18 @@
-module Friends
+namespace WebApi.Controllers
 
-open Microsoft.AspNetCore.Http
-open Microsoft.Extensions.Logging
+open System
 open Microsoft.AspNetCore.Mvc
-open Microsoft.Azure.WebJobs
-open Microsoft.Azure.WebJobs.Extensions.Http
+open Microsoft.Extensions.Logging
+open WebApi
 
-[<CompiledName("Run")>]
-[<FunctionName("Friends")>]
-let run ([<HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = null)>] req: HttpRequest) (log: ILogger) =
-    task {
-        return ContentResult(Content= """[
+[<ApiController>]
+[<Route("api/friends")>]
+type FriendsController (logger: ILogger<FriendsController>) =
+    inherit ControllerBase()
+
+    [<HttpGet>]
+    member this.Get() =
+        this.Content("""[
         {
             "id": "Sliamb",
             "avatar": "/assets/friends/kissshot.webp",
@@ -67,6 +69,33 @@ let run ([<HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = null)>] req:
             "websiteTitle": "祖熙 博客",
             "summary": "向着未知的高度出发\n#结识于零散坑群"
         }
-        ]"""
-        , ContentType = "application/json") :> IActionResult
-    }
+        ]""", "application/json")
+
+[<ApiController>]
+[<Route("[controller]")>]
+type WeatherForecastController (logger : ILogger<WeatherForecastController>) =
+    inherit ControllerBase()
+
+    let summaries =
+        [|
+            "Freezing"
+            "Bracing"
+            "Chilly"
+            "Cool"
+            "Mild"
+            "Warm"
+            "Balmy"
+            "Hot"
+            "Sweltering"
+            "Scorching"
+        |]
+
+    [<HttpGet>]
+    member _.Get() =
+        let rng = System.Random()
+        [|
+            for index in 0..4 ->
+                { Date = DateTime.Now.AddDays(float index)
+                  TemperatureC = rng.Next(-20,55)
+                  Summary = summaries.[rng.Next(summaries.Length)] }
+        |]

@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "jing8956-com": {
+    "angularapp": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -75,19 +75,21 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "jing8956-com:build:production"
+              "browserTarget": "angularapp:build:production"
             },
             "development": {
-              "browserTarget": "jing8956-com:build:development",
-              "proxyConfig": "proxy.conf.js"
+              "browserTarget": "angularapp:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "src/proxy.conf.js"
+          }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "jing8956-com:build"
+            "browserTarget": "angularapp:build"
           }
         },
         "test": {
@@ -108,7 +110,8 @@
             "styles": [
               "src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "karmaConfig": "karma.config.js"
           }
         }
       }
