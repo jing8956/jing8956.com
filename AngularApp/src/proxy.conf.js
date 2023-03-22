@@ -4,7 +4,7 @@ const PROXY_CONFIG = [
       "/weatherforecast",
       "/api"
    ],
-    target: "https://localhost:7134",
+    target: "http://localhost:5085",
     secure: false
   }
 ]
