@@ -33,7 +33,7 @@ spec:
         command: [ "/app/efbundle" ]
         args:
         - --connection
-        - $ConnectionStrings__local
+        - $(ConnectionStrings__local)
         envFrom:
         - secretRef:
             name: api.jing8956.com
