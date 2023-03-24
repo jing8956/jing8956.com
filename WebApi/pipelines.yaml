@@ -5,7 +5,7 @@ trigger:
     - main
   paths:
     include:
-    - WebApi
+    - WebApi*
 
 resources:
 - repo: self
