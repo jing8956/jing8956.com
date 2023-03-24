@@ -10,7 +10,6 @@
 
   <ItemGroup>
     <None Include="Properties/*" />
-    <None Include="Manifests/*" />
   </ItemGroup>
   
   <ItemGroup>
@@ -24,6 +23,7 @@
     <None Include="appsettings.Development.json" />
     <None Include="Dockerfile" />
     <None Include="pipelines.yaml" />
+    <None Include="deployment.yaml" />
   </ItemGroup>
 
   <ItemGroup>
