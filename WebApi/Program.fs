@@ -1,4 +1,5 @@
 namespace WebApi
+
 #nowarn "20"
 open System
 open System.Collections.Generic
@@ -13,6 +14,8 @@ open Microsoft.Extensions.Configuration
 open Microsoft.Extensions.DependencyInjection
 open Microsoft.Extensions.Hosting
 open Microsoft.Extensions.Logging
+open Microsoft.EntityFrameworkCore
+open WebApi.Data
 
 module Program =
     let exitCode = 0
@@ -22,11 +25,15 @@ module Program =
 
         let builder = WebApplication.CreateBuilder(args)
 
+        builder.Services.AddDbContext<ApplicationDbContext>(fun options ->
+            options.UseSqlServer(
+                builder.Configuration.GetConnectionString("local"),
+                fun options -> options.MigrationsAssembly("WebApi.Data") |> ignore
+            ) |> ignore
+        )
         builder.Services.AddControllers()
 
         let app = builder.Build()
-
-        app.UseHttpsRedirection()
 
         app.UseAuthorization()
         app.MapControllers()

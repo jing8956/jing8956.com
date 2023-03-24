@@ -27,3 +27,13 @@ spec:
             name: api.jing8956.com
         - secretRef:
             name: api.jing8956.com
+      initContainers:
+      - name: efbundle
+        image: docker.io/jing8956/api.jing8956.com
+        command: [ "/app/efbundle" ]
+        args:
+        - --connection
+        - $ConnectionStrings__local
+        envFrom:
+        - secretRef:
+            name: api.jing8956.com
