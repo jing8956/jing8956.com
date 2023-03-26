@@ -125,7 +125,7 @@ type FriendsController (logger: ILogger<FriendsController>) =
             "background": "#50BEFB",
             "websiteUrl": "https://exe.xlsx.icu",
             "websiteTitle": "from Excel to ICU — Home",
-            "summary": "工行储友\n#结识于零散坑群"
+            "summary": "每天被 Excel 折磨到死去活来\n<del>工行储友</del> #结识于零散坑群"
         }
         ]""", "application/json")
 
