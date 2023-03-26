@@ -3,7 +3,7 @@
   <div class="col" *ngFor="let friend of friends">
     <div class="border p-1 h-100">
       <div class="row h-100 align-items-center">
-        <div class="col-auto"><img [src]="friend.avatar" [alt]="friend.id + '头像'" height="100" width="100" /></div>
+        <div class="col-auto"><img [style.background-color]="friend.background" [src]="friend.avatar" [alt]="friend.id + '头像'" height="100" width="100" /></div>
         <div class="col pt-1">
           <h3>{{friend.id}}</h3>
           <a href={{friend.websiteUrl}} target="_blank">{{friend.websiteTitle}}</a>

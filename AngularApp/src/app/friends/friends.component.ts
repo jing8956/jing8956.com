@@ -5,6 +5,7 @@ import { environment } from '../../environments/environment';
 interface Friend {
   id: string
   avatar: string
+  background: string | undefined
   websiteUrl: string
   websiteTitle: string
   summary: string
