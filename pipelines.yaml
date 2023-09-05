@@ -24,5 +24,6 @@ stages:
     - task: AzureStaticWebApp@0
       inputs:
         app_location: 'AngularApp'
+        api_location: 'FunctionApp'
         azure_static_web_apps_api_token: '$(deployment_token)'
         production_branch: main

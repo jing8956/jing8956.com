@@ -1,0 +1,6 @@
+<!-- fix: Csproj not found in bin\Debug\net7.0 directory tree. Skipping user secrets file configuration. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UserSecretsId>3b103844-496d-412e-86cf-56be6c9bcacd</UserSecretsId>
+  </PropertyGroup>
+</Project>
