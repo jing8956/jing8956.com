@@ -18,6 +18,10 @@ stages:
     pool:
       vmImage: $(vmImageName)
     steps:
+    - task: DeleteFiles@1
+      inputs:
+        Contents: 'FunctionApp/*.csproj'
+
     - task: AzureStaticWebApp@0
       inputs:
         app_location: 'AngularApp'
