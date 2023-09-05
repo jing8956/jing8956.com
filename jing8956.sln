@@ -4,13 +4,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "AngularApp", "AngularApp\AngularApp.esproj", "{95FD4014-228A-49AB-B180-B947DA9E65B4}"
-	ProjectSection(ProjectDependencies) = postProject
-		{FB975131-F2C9-403C-855D-FAF34F258C0E} = {FB975131-F2C9-403C-855D-FAF34F258C0E}
-	EndProjectSection
-EndProject
-Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "WebApi", "WebApi\WebApi.fsproj", "{FB975131-F2C9-403C-855D-FAF34F258C0E}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebApi.Data", "WebApi.Data\WebApi.Data.csproj", "{E4CD2112-EC5B-4E01-9564-DD5576340F4F}"
 EndProject
 Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "FunctionApp", "FunctionApp\FunctionApp.fsproj", "{B3A07A73-DED1-4F8D-B50F-016C8BC69653}"
 EndProject
@@ -26,14 +19,6 @@ Global
 		{95FD4014-228A-49AB-B180-B947DA9E65B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{95FD4014-228A-49AB-B180-B947DA9E65B4}.Release|Any CPU.Build.0 = Release|Any CPU
 		{95FD4014-228A-49AB-B180-B947DA9E65B4}.Release|Any CPU.Deploy.0 = Release|Any CPU
-		{FB975131-F2C9-403C-855D-FAF34F258C0E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FB975131-F2C9-403C-855D-FAF34F258C0E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FB975131-F2C9-403C-855D-FAF34F258C0E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FB975131-F2C9-403C-855D-FAF34F258C0E}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E4CD2112-EC5B-4E01-9564-DD5576340F4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E4CD2112-EC5B-4E01-9564-DD5576340F4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E4CD2112-EC5B-4E01-9564-DD5576340F4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E4CD2112-EC5B-4E01-9564-DD5576340F4F}.Release|Any CPU.Build.0 = Release|Any CPU
 		{B3A07A73-DED1-4F8D-B50F-016C8BC69653}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{B3A07A73-DED1-4F8D-B50F-016C8BC69653}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B3A07A73-DED1-4F8D-B50F-016C8BC69653}.Release|Any CPU.ActiveCfg = Release|Any CPU
