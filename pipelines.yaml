@@ -19,8 +19,9 @@ stages:
       vmImage: $(vmImageName)
     steps:
     - task: DeleteFiles@1
+      displayName: 'Remove dev files'
       inputs:
-        Contents: 'FunctionApp/*.csproj'
+        contents: 'FunctionApp/*.csproj'
 
     - task: AzureStaticWebApp@0
       inputs:
