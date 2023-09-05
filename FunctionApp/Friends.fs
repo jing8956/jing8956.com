@@ -52,7 +52,7 @@ let friends = """[
 },
 {
     "id": "Ljcbaby",
-    "avatar": "https://sdn.geekzu.org/avatar/e7033b1012a3e7c07044b31686c57523",
+    "avatar": "https://gravatar.loli.net/avatar/e7033b1012a3e7c07044b31686c57523",
     "websiteUrl": "https://blog.ljcbaby.top",
     "websiteTitle": "Ljcbaby 的 网络小屋",
     "summary": "宁静的栖身之地\n#结识于零散坑群"
