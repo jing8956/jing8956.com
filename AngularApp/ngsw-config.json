@@ -26,5 +26,9 @@
         ]
       }
     }
+  ],
+  "navigationurls": [
+    "!/api",
+    "!/.auth"
   ]
 }

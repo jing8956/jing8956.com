@@ -7,10 +7,6 @@
       "route": "/api/*"
     },
     {
-      "route": "/login",
-      "redirect": "/.auth/login/aad"
-    },
-    {
       "route": "/assets/*.svg",
       "headers": {
         "cache-control": "max-age=31536000, immutable"
