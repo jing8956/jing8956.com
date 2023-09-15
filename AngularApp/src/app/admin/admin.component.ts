@@ -13,5 +13,5 @@ export class AdminComponent {
   }
 
   email: Observable<string | undefined>
-  login() { this.authService.login({  }) }
+  logout() { this.authService.logout("/") }
 }

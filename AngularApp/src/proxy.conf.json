@@ -1,0 +1,17 @@
+[
+  {
+    "context": [
+      "/weatherforecast",
+      "/api"
+   ],
+    "target": "http://127.0.0.1:7071",
+    "secure": false
+  },
+  {
+    "context": [
+      "/.auth"
+    ],
+    "target": "http://localhost:5004",
+    "secure": false
+  }
+]
