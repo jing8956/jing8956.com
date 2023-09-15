@@ -11,8 +11,7 @@ import { FriendsComponent } from './friends/friends.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { SettingsComponent } from './settings/settings.component';
 import { FormsModule } from '@angular/forms';
-import { IdentityProviderSelectionOptions, IdentityProviderSelectorService, SwaAuthModule } from '@christianacca/angular-swa-auth';
-import { Observable } from 'rxjs';
+import { managedIdentityProviders, SwaAuthModule } from '@christianacca/angular-swa-auth';
 
 @NgModule({
   declarations: [
@@ -27,7 +26,7 @@ import { Observable } from 'rxjs';
     FormsModule,
     BrowserModule,
     SwaAuthModule.forRoot({
-      unauthorizedRoute: "/.auth/login/aad"
+      identityProviders: [ managedIdentityProviders.aad ]
     }),
     HttpClientModule,
     AppRoutingModule,
