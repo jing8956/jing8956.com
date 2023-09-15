@@ -8,9 +8,10 @@ import { ServiceWorkerModule } from '@angular/service-worker';
 import { HomeComponent } from './home/home.component';
 import { AboutComponent } from './about/about.component';
 import { FriendsComponent } from './friends/friends.component';
-import { NotFoundComponent } from './not-found/not-found.component';
+import { ErrorPageComponent } from './error-page/error-page.component';
 import { SettingsComponent } from './settings/settings.component';
 import { FormsModule } from '@angular/forms';
+import { managedIdentityProviders, SwaAuthModule } from '@christianacca/angular-swa-auth';
 
 @NgModule({
   declarations: [
@@ -18,12 +19,16 @@ import { FormsModule } from '@angular/forms';
     HomeComponent,
     AboutComponent,
     FriendsComponent,
-    NotFoundComponent,
+    ErrorPageComponent,
     SettingsComponent
   ],
   imports: [
     FormsModule,
     BrowserModule,
+    SwaAuthModule.forRoot({
+      identityProviders: [ managedIdentityProviders.aad ],
+      unauthorizedRoute: 'forbidden'
+    }),
     HttpClientModule,
     AppRoutingModule,
     ServiceWorkerModule.register('ngsw-worker.js', {
@@ -33,7 +38,7 @@ import { FormsModule } from '@angular/forms';
       registrationStrategy: 'registerWhenStable:30000'
     })
   ],
-  providers: [],
+  providers: [ ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

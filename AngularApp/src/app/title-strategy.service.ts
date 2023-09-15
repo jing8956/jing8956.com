@@ -5,7 +5,7 @@ import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 @Injectable({
   providedIn: 'root'
 })
-export class TemplatePageTitleStrategyService extends TitleStrategy {
+export class TitleStrategyService extends TitleStrategy {
 
   constructor(private readonly title: Title) {
     super();
