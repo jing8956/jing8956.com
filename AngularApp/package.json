@@ -26,6 +26,7 @@
     "@babel/plugin-transform-class-static-block": "^7.22.11",
     "@babel/plugin-transform-optional-chaining": "^7.22.15",
     "@babel/plugin-transform-private-property-in-object": "^7.22.11",
+    "@christianacca/angular-swa-auth": "^2.2.0",
     "@microsoft/applicationinsights-web": "^2.8.10",
     "run-script-os": "^1.1.6",
     "rxjs": "~7.8.0",

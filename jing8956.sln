@@ -4,6 +4,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "AngularApp", "AngularApp\AngularApp.esproj", "{95FD4014-228A-49AB-B180-B947DA9E65B4}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B3A07A73-DED1-4F8D-B50F-016C8BC69653} = {B3A07A73-DED1-4F8D-B50F-016C8BC69653}
+	EndProjectSection
 EndProject
 Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "FunctionApp", "FunctionApp\FunctionApp.fsproj", "{B3A07A73-DED1-4F8D-B50F-016C8BC69653}"
 EndProject

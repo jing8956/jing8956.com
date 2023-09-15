@@ -11,7 +11,8 @@ import { FriendsComponent } from './friends/friends.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { SettingsComponent } from './settings/settings.component';
 import { FormsModule } from '@angular/forms';
-import { AdminComponent } from './admin/admin.component';
+import { IdentityProviderSelectionOptions, IdentityProviderSelectorService, SwaAuthModule } from '@christianacca/angular-swa-auth';
+import { Observable } from 'rxjs';
 
 @NgModule({
   declarations: [
@@ -20,12 +21,14 @@ import { AdminComponent } from './admin/admin.component';
     AboutComponent,
     FriendsComponent,
     NotFoundComponent,
-    SettingsComponent,
-    AdminComponent
+    SettingsComponent
   ],
   imports: [
     FormsModule,
     BrowserModule,
+    SwaAuthModule.forRoot({
+      unauthorizedRoute: "/.auth/login/aad"
+    }),
     HttpClientModule,
     AppRoutingModule,
     ServiceWorkerModule.register('ngsw-worker.js', {
@@ -35,7 +38,7 @@ import { AdminComponent } from './admin/admin.component';
       registrationStrategy: 'registerWhenStable:30000'
     })
   ],
-  providers: [],
+  providers: [ ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
