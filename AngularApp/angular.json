@@ -29,8 +29,7 @@
               "src/favicon.ico",
               "src/assets",
               "src/manifest.webmanifest",
-              "src/staticwebapp.config.json",
-              "src/.well-known"
+              "src/staticwebapp.config.json"
             ],
             "styles": [
               "src/styles.scss"
@@ -106,8 +105,7 @@
               "src/favicon.ico",
               "src/assets",
               "src/manifest.webmanifest",
-              "src/staticwebapp.config.json",
-              "src/.well-known"
+              "src/staticwebapp.config.json"
             ],
             "styles": [
               "src/styles.scss"
