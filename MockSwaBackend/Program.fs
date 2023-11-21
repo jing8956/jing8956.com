@@ -10,7 +10,7 @@ app.MapGet("/.auth/me", new Func<_>(
     fun () -> struct {|
         clientPrincipal = struct {|
             identityProvider = "aad"
-            userId = "2404a3825302418b88111eda9a912b28"
+            userId = Guid.NewGuid().ToString("N")
             userDetails = "jing8956@outlook.com"
             userRoles = [| "administrator"; "anonymous"; "authenticated" |]
         |}
