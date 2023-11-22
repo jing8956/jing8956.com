@@ -39,6 +39,7 @@ stages:
       displayName: Publish to Azure Static Web Apps
       inputs:
         app_location: '$(Pipeline.Workspace)/angular/drop'
+        is_static_export: true
         api_location: 'FunctionApp'
         azure_static_web_apps_api_token: '$(deployment_token)'
         production_branch: main
