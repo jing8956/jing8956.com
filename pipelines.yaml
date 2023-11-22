@@ -35,21 +35,15 @@ stages:
       artifact: drop
       displayName: Download Angular Artifact
 
-    - task: NodeTool@0
+    - task: CopyFiles@2
       inputs:
-        versionSpec: '18.x'
-      displayName: 'Install Node.js'
-
-    - script: |
-        npm install -g @azure/static-web-apps-cli
-
-        SWA_CLI_DEPLOYMENT_TOKEN=$(deployment_token)
-        swa deploy $(Pipeline.Workspace)/angular/drop --api-location ./FunctionApp/ --env dev
+        SourceFolder: '$(Pipeline.Workspace)/angular/drop'
+        TargetFolder: 'angular/drop'
 
     - task: AzureStaticWebApp@0
       displayName: Publish to Azure Static Web Apps
       inputs:
-        app_location: '$(Pipeline.Workspace)/angular/drop'
+        app_location: 'angular/drop'
         api_location: 'FunctionApp'
         azure_static_web_apps_api_token: '$(deployment_token)'
         production_branch: main
