@@ -1,9 +1,18 @@
 trigger:
-- main
-- dev
+  batch: true
+  branches:
+    include:
+    - main
+    - dev
+  paths:
+    exclude:
+    - AngularApp
 
 resources:
-- repo: self
+  pipelines:
+  - pipeline: Angular
+    source: Angular
+    trigger: true
 
 variables:
   vmImageName: 'ubuntu-latest'
@@ -18,13 +27,23 @@ stages:
       vmImage: $(vmImageName)
     steps:
     - task: DeleteFiles@1
-      displayName: 'Remove dev files'
+      displayName: Remove dev files
       inputs:
         contents: 'FunctionApp/*.csproj'
 
-    - task: AzureStaticWebApp@0
+    - download: angular
+      artifact: drop
+      displayName: Download Angular Artifact
+
+    - task: CopyFiles@2
       inputs:
-        app_location: 'AngularApp'
+        SourceFolder: '$(Pipeline.Workspace)/Angular/drop'
+        TargetFolder: 'Angular/drop'
+
+    - task: AzureStaticWebApp@0
+      displayName: Publish to Azure Static Web Apps
+      inputs:
+        app_location: 'Angular/drop'
         api_location: 'FunctionApp'
         azure_static_web_apps_api_token: '$(deployment_token)'
         production_branch: main
