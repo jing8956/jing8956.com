@@ -1,6 +1,12 @@
 trigger:
-- main
-- dev
+  batch: true
+  branches:
+    include:
+    - main
+    - dev
+  paths:
+    include:
+    - AngularApp
 
 pool:
   vmImage: ubuntu-latest
