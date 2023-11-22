@@ -38,7 +38,7 @@ stages:
     - task: CopyFiles@2
       inputs:
         SourceFolder: '$(Pipeline.Workspace)/Angular/drop'
-        TargetFolder: 'angular/drop'
+        TargetFolder: 'Angular/drop'
 
     - task: AzureStaticWebApp@0
       displayName: Publish to Azure Static Web Apps
