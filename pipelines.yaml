@@ -35,10 +35,13 @@ stages:
       artifact: drop
       displayName: Download Angular Artifact
 
+    - script: |
+        ls $(Pipeline.Workspace)/angular/drop
+
     - task: AzureStaticWebApp@0
       displayName: Publish to Azure Static Web Apps
       inputs:
-        output_location: '$(Pipeline.Workspace)/angular/drop'
+        app_location: '$(Pipeline.Workspace)/angular/drop'
         api_location: 'FunctionApp'
         azure_static_web_apps_api_token: '$(deployment_token)'
         production_branch: main
