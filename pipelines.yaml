@@ -36,7 +36,8 @@ stages:
       displayName: Download Angular Artifact
 
     - script: |
-        ls $(Pipeline.Workspace)/angular/drop
+        SWA_CLI_DEPLOYMENT_TOKEN=$(deployment_token)
+        swa deploy $(Pipeline.Workspace)/angular/drop --api-location ./FunctionApp/ --env dev
 
     - task: AzureStaticWebApp@0
       displayName: Publish to Azure Static Web Apps
