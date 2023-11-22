@@ -1,0 +1,22 @@
+trigger:
+- main
+- dev
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '18.x'
+  displayName: 'Install Node.js'
+
+- script: |
+    npm install -g @angular/cli
+    npm install
+    ng build --configuration production --output-path $(Build.ArtifactStagingDirectory)
+  workingDirectory: AngularApp
+  displayName: 'npm install and build'
+
+- upload: $(Build.ArtifactStagingDirectory)
+  artifact: drop
