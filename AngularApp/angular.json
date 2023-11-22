@@ -29,7 +29,8 @@
               "src/favicon.ico",
               "src/assets",
               "src/manifest.webmanifest",
-              "src/staticwebapp.config.json"
+              "src/staticwebapp.config.json",
+              "src/robots.txt"
             ],
             "styles": [
               "src/styles.scss"
