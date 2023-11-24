@@ -1,2 +1,3 @@
 User-Agent: *
 Allow: /
+Sitemap: https://www.jing8956.com/sitemap.xml
