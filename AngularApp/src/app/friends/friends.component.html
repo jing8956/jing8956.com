@@ -1,14 +1,14 @@
 <div class="row g-1 row-cols-1 row-cols-lg-2">
 
   <div class="col" *ngFor="let friend of friends">
-    <div class="border p-1 h-100">
-      <div class="row h-100">
-        <div class="col-auto">
-          <div style="width:156px; height:156px">
-            <img class="w-100 h-100" [style.background-color]="friend.background" [src]="friend.avatar" [alt]="friend.id + '头像'" />
-          </div> 
+    <div class="container border p-1 h-100">
+      <div class="row justify-content-start flex-nowrap">
+        <div class="col" style="max-width: 12rem">
+          <div class="d-flex h-100 align-items-center flex-nowrap">
+            <img class="w-100 h-auto" [style.background-color]="friend.background" [src]="friend.avatar" [alt]="friend.id + '头像'" />
+          </div>
         </div>
-        <div class="col pt-1">
+        <div class="col ml-0 pt-1" style="min-width: 17.5rem">
           <h3>{{friend.id}}</h3>
           <a href={{friend.websiteUrl}} target="_blank">{{friend.websiteTitle}}</a>
           <p style="white-space: pre-line;" [innerHTML]="friend.summary"></p>
