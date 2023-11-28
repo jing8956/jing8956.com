@@ -10,7 +10,12 @@ const fallbackImage = '/assets/热度似乎过了，那就来点win11娘.webp';
 })
 export class AnimeWallpaperService {
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient)
+  {
+    this.refresh();
+  }
+
+  image: string | null = null;
 
   get enabled(): boolean { return localStorage.getItem('settings.enableAnimeWallpaper') === '' }
   set enabled(value: boolean) {
@@ -20,17 +25,17 @@ export class AnimeWallpaperService {
     else {
       localStorage.removeItem('settings.enableAnimeWallpaper');
     }
+
     this.refresh();
   }
 
-  image: string | null = null;
   refresh() {
     if (this.enabled) {
       this.http.get(imageUrl, { observe: "response", responseType: "blob" })
         .pipe(
           map(response => response.url),
-          catchError((_err, _caught) => of(fallbackImage))
-      ).subscribe(url => this.image = `url(${url})`)
+          catchError((_err, _caught) => of(fallbackImage)))
+        .subscribe(url => this.image = `url(${url})`)
     }
     else {
       this.image = null;
