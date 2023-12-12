@@ -12,14 +12,14 @@ export class ErrorPageComponent {
   title: Observable<string | undefined>
   now: Date
 
-  constructor(private metaTagService: Meta, private route: ActivatedRoute)
+  constructor(private meta: Meta, private route: ActivatedRoute)
   {
     this.title = this.route.title
     this.now = new Date();
   }
 
   ngOnInit() {
-    this.metaTagService.addTags([
+    this.meta.addTags([
       { name: 'robots', content: 'noindex' },
     ]);
   }
