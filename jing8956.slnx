@@ -4,5 +4,4 @@
     <Deploy />
   </Project>
   <Project Path="FunctionApp/FunctionApp.csproj" />
-  <Project Path="MockSwaBackend/MockSwaBackend.fsproj" />
 </Solution>
