@@ -40,6 +40,5 @@ stages:
       inputs:
         app_location: 'Angular/drop'
         api_location: 'FunctionApp'
-        data_api_location: 'swa-db-connections'
         azure_static_web_apps_api_token: '$(deployment_token)'
         production_branch: main
