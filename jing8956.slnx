@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="AngularApp/AngularApp.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="FunctionApp/FunctionApp.csproj" />
+  <Project Path="MockSwaBackend/MockSwaBackend.fsproj" />
+</Solution>
