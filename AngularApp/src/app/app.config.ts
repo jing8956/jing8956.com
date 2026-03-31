@@ -4,6 +4,7 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideServiceWorker } from '@angular/service-worker';
 
+import { TitleStrategy } from '@angular/router';
 import TitleStrategyService from './title-strategy-service';
 
 export const appConfig: ApplicationConfig = {
@@ -11,7 +12,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     {
-      provide: 'TitleStrategy',
+      provide: TitleStrategy,
       useClass: TitleStrategyService,
     },
     provideServiceWorker('ngsw-worker.js', {

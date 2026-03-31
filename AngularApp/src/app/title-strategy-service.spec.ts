@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { TitleStrategyService } from './title-strategy-service';
+import TitleStrategyService from './title-strategy-service';
 
 describe('TitleStrategyService', () => {
   let service: TitleStrategyService;

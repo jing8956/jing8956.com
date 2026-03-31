@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, computed } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import SwaAuthService from '../swa-auth-service';
 
 @Component({
   selector: 'app-admin',
@@ -8,5 +9,7 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './admin.scss',
 })
 export default class Admin {
-  readonly email = signal<string | undefined>(undefined);
+  private readonly authService = inject(SwaAuthService);
+
+  readonly email = computed(() => this.authService.principal()?.userDetails);
 }
