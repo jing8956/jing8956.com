@@ -14,13 +14,13 @@ function MaybeAsyncMap<T, R>(result: T | Observable<T>, mapFn: (value: T) => R):
 const swaGuard: CanActivateFn = (route, state) => {
   const authService = inject(SwaAuthService);
   const roles = route.data['requireRoles'] as string | undefined;
+  const router = inject(Router);
 
   const principal = authService.getUserPrincipal();
   return MaybeAsyncMap(principal, user => {
     if (user) {
       return !roles || user.userRoles.includes(roles);
     } else {
-      const router = inject(Router);
       return router.parseUrl(`/.auth/login/aad?post_login_redirect_uri=${state.url}`);
     }
   })
