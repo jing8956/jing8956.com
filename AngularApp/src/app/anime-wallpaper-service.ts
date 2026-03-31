@@ -8,7 +8,7 @@ const fallbackUrl = '/assets/热度似乎过了，那就来点win11娘.webp';
 @Injectable(
   { providedIn: 'root' }
 )
-export default class AnimeWallpaper {
+export default class AnimeWallpaperService {
   private readonly http = inject(HttpClient);
 
   constructor() {

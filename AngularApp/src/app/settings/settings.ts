@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import AnimeWallpaper from '../anime-wallpaper';
+import AnimeWallpaperService from '../anime-wallpaper-service';
 
 @Component({
   selector: 'app-settings',
@@ -9,5 +9,5 @@ import AnimeWallpaper from '../anime-wallpaper';
   styleUrl: './settings.scss',
 })
 export default class Settings {
-  readonly animeWallpaper = inject(AnimeWallpaper);
+  readonly animeWallpaper = inject(AnimeWallpaperService);
 }

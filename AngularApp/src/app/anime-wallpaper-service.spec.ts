@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { AnimeWallpaper } from './anime-wallpaper';
+import AnimeWallpaperService from './anime-wallpaper-service';
 
-describe('AnimeWallpaper', () => {
-  let service: AnimeWallpaper;
+describe('AnimeWallpaperService', () => {
+  let service: AnimeWallpaperService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(AnimeWallpaper);
+    service = TestBed.inject(AnimeWallpaperService);
   });
 
   it('should be created', () => {
