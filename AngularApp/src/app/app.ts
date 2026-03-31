@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterModule, RouterOutlet } from '@angular/router';
-import AnimeWallpaper from './anime-wallpaper';
+import AnimeWallpaperService from './anime-wallpaper-service';
 
 @Component({
   selector: 'app-root',
@@ -9,6 +9,6 @@ import AnimeWallpaper from './anime-wallpaper';
   styleUrl: './app.scss'
 })
 export default class App {
-  readonly animeWallpaper = inject(AnimeWallpaper);
+  readonly animeWallpaper = inject(AnimeWallpaperService);
 
 }
