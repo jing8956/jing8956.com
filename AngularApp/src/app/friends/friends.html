@@ -20,7 +20,7 @@
         </div>
         <div class="col ml-0 pt-1" style="min-width: 17.5rem">
           <h3>{{ friend.id }}</h3>
-          <a href={{ friend.websiteUrl }} target="_blank">{{ friend.websiteTitle }}</a>
+          <a [href]="friend.websiteUrl" target="_blank">{{ friend.websiteTitle }}</a>
           <p style="white-space: pre-line;" [innerHTML]="friend.summary"></p>
         </div>
       </div>
