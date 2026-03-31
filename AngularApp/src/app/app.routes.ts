@@ -9,12 +9,12 @@ export const routes: Routes = [
   { path: 'about', title: '关于', loadComponent: () => import('./about/about') },
   { path: 'friends', title: '友链', loadComponent: () => import('./friends/friends') },
   { path: 'settings', title: '设置', loadComponent: () => import('./settings/settings') },
-  // {
-  //   path: 'admin',
-  //   loadChildren: () => import('./admin/admin.routes'),
-  //   data: { allowedRoles: 'administrator' },
-  //   canLoad: [SwaRoleGuard]
-  // },
+  {
+    path: 'admin',
+    loadChildren: () => import('./admin/admin.routes'),
+    data: { requireRoles: 'administrator' },
+    canLoad: [swaGuard]
+  },
   {
     path: 'dev',
     title: 'Redirect to dev',

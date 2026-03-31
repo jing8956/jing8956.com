@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
 
-import { swaGuard } from './swa-guard';
+import swaGuard from './swa-guard';
 
 describe('swaGuard', () => {
   const executeGuard: CanActivateFn = (...guardParameters) =>
