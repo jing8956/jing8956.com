@@ -1,7 +1,6 @@
 const environment = {
   production: false,
-  apiUrl: '',
-  applicationinsightsConnectionString: ''
+  apiUrl: ''
 };
 
 export default environment;
