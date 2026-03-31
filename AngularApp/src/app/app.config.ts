@@ -5,6 +5,7 @@ import { routes } from './app.routes';
 import { provideServiceWorker } from '@angular/service-worker';
 
 import TitleStrategyService from './title-strategy-service';
+import AppUrlHandlingStrategy from './app-url-handling-strategy';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -13,6 +14,10 @@ export const appConfig: ApplicationConfig = {
     {
       provide: 'TitleStrategy',
       useClass: TitleStrategyService,
+    },
+    {
+      provide: 'UrlHandlingStrategy',
+      useClass: AppUrlHandlingStrategy
     },
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
