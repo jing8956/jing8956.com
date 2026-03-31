@@ -21,7 +21,8 @@ const swaGuard: CanActivateFn = (route, state) => {
   const principal = authService.getUserPrincipal();
   return MaybeAsyncMap(principal, user => {
     if (user) {
-      return !roles || user.userRoles.includes(roles);
+      if (!roles || user.userRoles.includes(roles)) { return true; }
+      return router.parseUrl('/forbidden');
     } else {
       return router.parseUrl(loginUrl);
     }

@@ -13,7 +13,7 @@ export const routes: Routes = [
     path: 'admin',
     loadChildren: () => import('./admin/admin.routes'),
     data: { requireRoles: 'administrator' },
-    canLoad: [swaGuard]
+    canActivate: [swaGuard]
   },
   {
     path: 'dev',

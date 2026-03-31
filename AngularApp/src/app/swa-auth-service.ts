@@ -1,7 +1,6 @@
-import { Injectable, inject, signal } from '@angular/core';
-import { HttpClient, httpResource } from '@angular/common/http';
-import { map, of } from 'rxjs';
-import environment from '../environments/environment';
+import { Injectable, inject, signal, isDevMode } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { map } from 'rxjs';
 
 interface SwaAuthClientPrincipal {
   identityProvider: string;
@@ -31,7 +30,7 @@ const testUser: SwaAuthClientPrincipal = {
 export default class SwaAuthService {
   private readonly httpClient = inject(HttpClient);
   readonly principal = signal<SwaAuthClientPrincipal | null | undefined>(
-    environment.production ? undefined : testUser);
+    !isDevMode() ? undefined : testUser);
 
   getUserPrincipal() {
     const principal = this.principal();
