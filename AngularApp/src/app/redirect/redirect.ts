@@ -11,9 +11,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 export default class Redirect implements OnInit {
   private readonly meta = inject(Meta);
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
 
-  readonly url = this.route.snapshot.data['url'];
+  readonly url = this.route.snapshot.data['url'] as string | undefined;
 
   constructor() {
     this.meta.addTags([
@@ -23,15 +22,10 @@ export default class Redirect implements OnInit {
 
   ngOnInit(): void {
     if (!this.url) {
-      this.router.navigate(['/'], { replaceUrl: true });
       return;
     }
 
-    try {
-      const u = new URL(this.url);
-      location.replace(u.toString());
-    } catch {
-      this.router.navigateByUrl(this.url).catch(() => this.router.navigate(['/']));
-    }
+    const u = new URL(this.url);
+    location.replace(u);
   }
 }
