@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import SwaGuard from './swa-guard';
+import swaGuard from './swa-guard';
 import RedirectComponent from './redirect/redirect';
 import ErrorPage from './error-page/error-page';
 
@@ -20,10 +20,10 @@ export const routes: Routes = [
     title: 'Redirect to dev',
     component: RedirectComponent,
     data: {
-      url: 'https://witty-wave-0a04af30f-dev.eastus2.2.azurestaticapps.net/',
+      url: 'https://green-pebble-080b62400-dev.eastasia.5.azurestaticapps.net/',
       requireRoles: 'administrator'
     },
-    canActivate: [SwaGuard]
+    canActivate: [swaGuard]
   },
   { path: 'forbidden', title: '403 Forbidden', component: ErrorPage },
   { path: '**', title: '404 Not found', component: ErrorPage }

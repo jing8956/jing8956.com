@@ -1,46 +1,22 @@
-import { Injectable, inject } from '@angular/core';
-import {
-  ActivatedRouteSnapshot,
-  CanActivate,
-  CanActivateChild,
-  GuardResult,
-  MaybeAsync,
-  RouterStateSnapshot,
-  Router
-} from '@angular/router';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { map } from 'rxjs';
 import SwaAuthService from './swa-auth-service';
-import { map, catchError, of } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root',
-})
-export default class SwaGuard implements CanActivate, CanActivateChild {
-  private readonly authService = inject(SwaAuthService);
-  private readonly router = inject(Router);
+const swaGuard: CanActivateFn = (route, state) => {
+  const authService = inject(SwaAuthService);
+  const roles = route.data['requireRoles'] as string | undefined;
 
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): MaybeAsync<GuardResult> {
-    const roles = route.data['requireRoles'] as string | undefined;
+  return authService.getMe().pipe(
+    map(user => {
+      if (user) {
+        return !roles || user.userRoles.includes(roles);
+      } else {
+        const router = inject(Router);
+        return router.parseUrl(`/.auth/login/aad?post_login_redirect_uri=${state.url}`);
+      }
+    })
+  );
+};
 
-    return this.authService.getMe().pipe(
-      map(user => {
-        if (user) {
-          return !roles || user.userRoles.includes(roles);
-        } else {
-          return this.router.parseUrl(`/.auth/aad?post_login_redirect_uri=${state.url}`);
-        }
-      }),
-      catchError(err => {
-        const url = this.router.parseUrl(`/.auth/aad?post_login_redirect_uri=${state.url}`);
-        return of(url);
-      })
-    );
-  }
-
-  canActivateChild(
-    childRoute: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot,
-  ): MaybeAsync<GuardResult> {
-    return true;
-  }
-
-}
+export default swaGuard;
