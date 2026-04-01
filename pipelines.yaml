@@ -23,6 +23,5 @@ stages:
         app_location: 'AngularApp'
         output_location: 'dist/jing8956/browser'
         api_location: 'FunctionApp'
-        config_file_location: staticwebapp.config.json
         azure_static_web_apps_api_token: '$(deployment_token)'
         production_branch: main
