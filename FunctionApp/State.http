@@ -1,0 +1,15 @@
+@hostname=localhost
+@port=7071
+@host=http://{{hostname}}:{{port}}
+
+GET {{host}}/api/state/test
+
+###
+PUT {{host}}/api/state/test
+Content-Type: application/json
+{
+  "value": "Hello, World!"
+}
+
+###
+DELETE {{host}}/api/state/test
