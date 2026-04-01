@@ -1,13 +1,14 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
+using Microsoft.Extensions.Logging;
 
 namespace FunctionApp;
 
-public class FriendsFunction
+public static class FriendsFunction
 {
-    [Function("friends")]
-    public IActionResult Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post")] HttpRequest req)
+    [Function("Friends_List")]
+    public static IActionResult List([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "friends")] HttpRequest req)
     {
         return new ContentResult()
         {
