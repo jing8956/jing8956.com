@@ -10,7 +10,18 @@ const routes: Routes = [
   {
     path: 'friends',
     title: 'Friends',
-    component: Friends
+    component: Friends,
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./friends/list/list'),
+        pathMatch: 'full'
+      },
+      {
+        path: ':index',
+        loadComponent: () => import('./friends/editor/editor')
+      }
+    ]
   }
 ];
 
