@@ -82,10 +82,7 @@ export default class Friends {
       } else {
         // try to update local resource if possible
         try {
-          const anyFriends: any = this.friends;
-          if (typeof anyFriends.mutate === 'function') {
-            anyFriends.mutate(() => newOrder);
-          }
+          this.friends.set(newOrder);
         } catch {
           // ignore if mutate not available
         }
