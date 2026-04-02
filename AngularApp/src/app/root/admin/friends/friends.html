@@ -1,0 +1,33 @@
+<!-- https://github.com/angular/angular/issues/59203 -->
+    @if (friends.isLoading()) {
+  <div>Loading...</div>
+    }
+    @else if (friends.error(); as error) {
+  <div>Error: {{ error.message }}</div>
+    }
+    @else if (friends.value(); as friendsList) {
+
+    <table class="table table-striped table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Avatar</th>
+          <th>Website URL</th>
+          <th>Website Title</th>
+          <th>Summary</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (friend of friendsList; track friend.id) {
+        <tr>
+          <td>{{ friend.id }}</td>
+          <td><img [style.background-color]="friend.background" [src]="friend.avatar" width="64" height="64" /></td>
+          <td>{{ friend.websiteUrl }}</td>
+          <td>{{ friend.websiteTitle }}</td>
+          <td [innerHTML]="friend.summary"></td>
+        </tr>
+        }
+      </tbody>
+    </table>
+
+    }

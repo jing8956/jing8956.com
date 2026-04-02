@@ -8,6 +8,7 @@ const routes: Routes = [
   { path: 'settings', title: '设置', loadComponent: () => import('./settings/settings') },
   {
     path: 'admin',
+    loadComponent: () => import('./admin/admin'),
     loadChildren: () => import('./admin/admin.routes'),
     data: { requireRoles: 'administrator' },
     canActivate: [swaGuard]

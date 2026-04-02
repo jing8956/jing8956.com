@@ -1,8 +1,12 @@
 import { Routes } from '@angular/router';
-import Admin from './admin';
+import Friends from './friends/friends';
 
 const routes: Routes = [
-  { path: '', title: 'Admin', component: Admin }
+  {
+    path: '',
+    title: 'Friends (Admin)',
+    component: Friends
+  }
 ];
 
 export default routes;

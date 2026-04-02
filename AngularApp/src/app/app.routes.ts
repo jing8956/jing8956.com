@@ -4,12 +4,13 @@ import swaGuard from './swa-guard';
 import RedirectComponent from './redirect/redirect';
 import ErrorPage from './error-page/error-page';
 import Root from './root/root';
+import * as rootRoutes from './root/root.routes';
 
 export const routes: Routes = [
   {
     path: '',
     component: Root,
-    loadChildren: () => import('./root/root.routes') 
+    children: rootRoutes.default
   },
   {
     path: 'dev',
