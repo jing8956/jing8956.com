@@ -19,7 +19,7 @@ interface Friend {
 })
 export default class Friends {
   readonly friends = httpResource<Friend[]>(
-    () => `${environment.apiUrl}/api/friends`,
+    () => `${environment.apiUrl}/api/state/friends`,
     { defaultValue: [] }
   );
 }

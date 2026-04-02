@@ -9,7 +9,7 @@ const routes: Routes = [
   },
   {
     path: 'friends',
-    title: 'Friends (Admin)',
+    title: 'Friends',
     component: Friends
   }
 ];

@@ -8,6 +8,11 @@ export default class TitleStrategyService extends TitleStrategy {
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
     const pageTitle = this.buildTitle(snapshot) || this.title.getTitle();
-    this.title.setTitle(`${pageTitle} - jing8956.com`);
+    const isAdmin = snapshot.url?.startsWith('/admin') ?? false;
+    if (isAdmin) {
+      this.title.setTitle(`${pageTitle} (Admin) - jing8956.com`);
+    } else {
+      this.title.setTitle(`${pageTitle} - jing8956.com`);
+    }
   }
 }
