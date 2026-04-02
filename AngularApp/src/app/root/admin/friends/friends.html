@@ -10,6 +10,7 @@
     <table class="table table-striped table-hover align-middle">
       <thead>
         <tr>
+          <th>#</th>
           <th>Id</th>
           <th>Avatar</th>
           <th>Website URL</th>
@@ -19,7 +20,9 @@
       </thead>
       <tbody>
         @for (friend of friendsList; track friend.id) {
-        <tr>
+        <tr draggable="true" (dragstart)="onDragStart($event, $index)"
+            (dragover)="onDragOver($event)" (drop)="onDrop($event, $index, friendsList)">
+          <th>{{ $index + 1 }}</th>
           <td>{{ friend.id }}</td>
           <td><img [style.background-color]="friend.background" [src]="friend.avatar" width="64" height="64" /></td>
           <td>{{ friend.websiteUrl }}</td>
