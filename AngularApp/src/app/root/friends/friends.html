@@ -1,0 +1,25 @@
+<!-- https://github.com/angular/angular/issues/59203 -->
+@if (friends.isLoading()) {
+<div>Loading...</div>
+}
+@else if (friends.error(); as error) {
+<div>Error: {{ error.message }}</div>
+}
+@else if (friends.value(); as friendsList) {
+<div class="grid">
+  @for (friend of friendsList; track friend.id) {
+  <div class="item">
+    <div class="avatar">
+      <img width="512" height="512" [style.background-color]="friend.background" [src]="friend.avatar" [alt]="friend.id + '头像'" />
+    </div>
+    <div class="info">
+      <h3>{{ friend.id }}</h3>
+      <a [href]="friend.websiteUrl" target="_blank">{{ friend.websiteTitle }}</a>
+      <p style="white-space: pre-line;" [innerHTML]="friend.summary"></p>
+    </div>
+  </div>
+  }
+</div>
+
+}
+

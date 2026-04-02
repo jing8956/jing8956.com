@@ -4,7 +4,13 @@
   },
   "routes": [
     {
-      "route": "/api/*"
+      "route": "/api/*",
+      "methods": [ "POST", "PUT", "DELETE", "PATCH" ],
+      "allowedRoles": ["administrator"]
+    },
+    {
+      "route": "/api/*",
+      "methods": ["GET"]
     },
     {
       "route": "/assets/*.svg",
