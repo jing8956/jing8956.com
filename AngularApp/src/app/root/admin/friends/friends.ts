@@ -21,7 +21,7 @@ interface Friend {
 export default class Friends {
   private readonly httpClient = inject(HttpClient);
 
-  private endpoint = `${environment.apiUrl}/api/friends`;
+  private endpoint = `${environment.apiUrl}/api/state/friends`;
 
   readonly friends = httpResource<Friend[]>(() => this.endpoint, { defaultValue: [] });
 
@@ -71,7 +71,7 @@ export default class Friends {
     // send updated order to backend using Angular HttpClient
     try {
       const res = await lastValueFrom(
-        this.httpClient.put(`${environment.apiUrl}/api/state/friends`, newOrder, {
+        this.httpClient.put(this.endpoint, newOrder, {
           headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
           observe: 'response' as const,
         })
