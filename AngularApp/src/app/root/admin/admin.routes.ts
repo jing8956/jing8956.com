@@ -19,7 +19,13 @@ const routes: Routes = [
       },
       {
         path: ':index',
-        loadComponent: () => import('./friends/editor/editor')
+        loadComponent: () => import('./friends/editor/editor'),
+        canMatch: [
+          (_, segments) => {
+            const seg = segments[0].path;
+            return /^-?\d+$/.test(seg);
+          }
+        ]
       }
     ]
   }

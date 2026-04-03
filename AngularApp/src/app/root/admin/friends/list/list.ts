@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { FriendsService, Friend } from '../friends-service';
+import { map, of, catchError } from 'rxjs';
+import Entity from '../entity';
+import FriendsService from '../friends-service';
 
 @Component({
   selector: 'app-list',
@@ -36,7 +38,7 @@ export default class List {
     }
   }
 
-  onDrop(event: DragEvent, dropIndex: number, friendsList: Friend[]) {
+  onDrop(event: DragEvent, dropIndex: number, friendsList: Entity[]) {
     event.preventDefault();
 
     let src = this.dragSrcIndex;
@@ -59,9 +61,17 @@ export default class List {
     newOrder.splice(dropIndex, 0, moved);
 
     this.service.put(newOrder)
-      .subscribe(success => {
-        if (!success) { return; }
-        this.friends.set(newOrder);
+      .subscribe({
+        next: res => {
+          if (!res.ok) {
+            console.error('Failed to save friends: ', res.status);
+            return;
+          }
+          this.friends.set(newOrder);
+        },
+        error: err => {
+          console.error('Error saving friends', err);
+        }
       });
   }
 
