@@ -1,48 +1,18 @@
-import { Component, inject, computed, linkedSignal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component, inject, signal, computed, linkedSignal, effect } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormRoot, FormField, disabled, form, required } from '@angular/forms/signals';
-import { Friend, FriendsService } from '../friends-service';
+import FriendsService from '../friends-service';
+import { toModel, toEntity, emptyModel } from './model';
 
-interface Model {
-  id: string
-  avatar: string
-  backgroundEnabled: boolean,
-  background: string
-  websiteUrl: string
-  websiteTitle: string
-  summary: string
-}
-
-const emptyModel: Model = {
-  id: '',
-  avatar: '',
-  backgroundEnabled: false,
-  background: '#000',
-  websiteUrl: '',
-  websiteTitle: '',
-  summary: ''
-}
-
-function toModel(friend: Friend): Model {
-  return {
-    id: friend.id,
-    avatar: friend.avatar,
-    backgroundEnabled: !!friend.background,
-    background: friend.background || '#000',
-    websiteUrl: friend.websiteUrl,
-    websiteTitle: friend.websiteTitle,
-    summary: friend.summary
-  };
-}
-
-function toEntity(model: Model): Friend {
-  return {
-    id: model.id,
-    avatar: model.avatar,
-    background: model.backgroundEnabled ? model.background : undefined,
-    websiteUrl: model.websiteUrl,
-    websiteTitle: model.websiteTitle,
-    summary: model.summary
+function insertOrReplace<T>(array: T[], index: number, item: T) {
+  if (index < 0) {
+    let insertAt = ~index;
+    if (insertAt > array.length) insertAt = array.length;
+    array.splice(insertAt, 0, item);
+  } else if (index >= array.length) {
+    array.push(item);
+  } else {
+    array[index] = item;
   }
 }
 
@@ -53,49 +23,83 @@ function toEntity(model: Model): Friend {
   styleUrl: './editor.scss',
 })
 export default class Editor {
-  private route = inject(ActivatedRoute);
-  private service = inject(FriendsService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly service = inject(FriendsService);
 
-  readonly friendIndex = this.route.snapshot.paramMap.get('index');
+  private getIndex() {
+    const indexValue = this.route.snapshot.paramMap.get('index');
+    const index = parseInt(indexValue!, 10);
+    return index;
+  }
+  readonly index = signal(this.getIndex());
 
-  readonly friend = linkedSignal({
-    source: this.service.friends.value,
-    computation: (friends) => {
-      if (!this.friendIndex) return null;
-      const index = parseInt(this.friendIndex, 10);
-      if (Number.isNaN(index)) return null;
-      if (index < 0) return null;
+  readonly friends = this.service.friends;
+  readonly entities = this.friends.value;
 
-      return friends[index];
+  private readonly model = linkedSignal(() => {
+    const index = this.index();
+    if (index < 0) return emptyModel;
+
+    const entities = this.entities();
+    const entity = entities[index] ?? emptyModel;
+    return toModel(entity);
+  });
+
+  readonly entity = linkedSignal({
+    source: this.model,
+    computation: (model) => toEntity(model),
+  });
+
+  readonly form = form(this.model,
+    (path) => {
+      required(path.id, { message: '用户名必须填写' });
+      required(path.avatar, { message: '头像必须填写' });
+      required(path.websiteUrl, { message: '网站 URL 必须填写' });
+      required(path.websiteTitle, { message: '网站标题必须填写' });
+      required(path.summary, { message: '简介必须填写' });
+      disabled(path, () => this.service.friends.isLoading());
+    },
+    {
+      submission: {
+        action: async () => this.submitToServer(),
+      }
     }
-  });
+  );
 
-  private readonly model = linkedSignal({
-    source: this.friend,
-    computation: (friend) => friend ? toModel(friend) : emptyModel
-  });
-
-  readonly friendForm = form(this.model, (schemaPath) => {
-    required(schemaPath.id, { message: '用户名必须填写' });
-    required(schemaPath.avatar, { message: '头像必须填写' });
-    required(schemaPath.websiteUrl, { message: '网站 URL 必须填写' });
-    required(schemaPath.websiteTitle, { message: '网站标题必须填写' });
-    required(schemaPath.summary, { message: '简介必须填写' });
-    disabled(schemaPath, () => this.service.friends.isLoading())
-  }, {
-    submission: {
-      action: async () => this.submitToServer(),
-    }
-  });
+  private readonly submitting = signal(false);
 
   readonly canSubmit = computed(() => {
-    const form = this.friendForm();
+    if (this.submitting()) return false;
+
+    const form = this.form();
     return form.dirty() && form.valid();
   });
 
   private submitToServer() {
-    const model = this.model();
-    const friend: Friend = toEntity(model);
-    console.log('Submitting friend', friend);
+    this.submitting.set(true);
+
+    let entities = this.entities();
+    const entity = this.entity();
+
+    const index = this.index();
+    insertOrReplace(entities, index, entity);
+
+    this.service.put(entities)
+      .subscribe({
+        next: response => {
+          if (response.ok) {
+            this.router.navigate(['../'], { relativeTo: this.route });
+            return;
+          }
+
+          console.error('Failed to submit friend', response);
+          this.submitting.set(false);
+        },
+        error: err => {
+          console.error('Failed to submit friend', err);
+          this.submitting.set(false);
+        }
+      });
   }
 }

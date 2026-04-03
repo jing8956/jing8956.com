@@ -1,28 +1,36 @@
-@if (friend(); as friend) {
+@if (friends.isLoading()) {
+<div>Loading...</div>
+}
+@else if (friends.error(); as error) {
+<div>Error: {{ error.message }}</div>
+}
+@else {
+
+@let e = entity();
 <div class="item">
   <div class="avatar">
-    <img width="512" height="512" [style.background-color]="friend.background" [src]="friend.avatar" [alt]="friend.id + '头像'" />
+    <img width="512" height="512" [style.background-color]="e.background" [src]="e.avatar" [alt]="e.id + '头像'" />
   </div>
   <div class="info">
-    <h3>{{ friend.id }}</h3>
-    <a [href]="friend.websiteUrl" target="_blank">{{ friend.websiteTitle }}</a>
-    <p style="white-space: pre-line;" [innerHTML]="friend.summary"></p>
+    <h3>{{ e.id }}</h3>
+    <a [href]="e.websiteUrl" target="_blank">{{ e.websiteTitle }}</a>
+    <p style="white-space: pre-line;" [innerHTML]="e.summary"></p>
   </div>
 </div>
 
 <div class="form">
-  <form [formRoot]="friendForm">
+  <form [formRoot]="form">
     <div class="row g-3">
       <div class="col-md-4">
         <div class="mb-3">
-          <label for="id" class="form-label">用户名</label>
+          <label for="id" class="form-label">用户名</label>s
           <input id="id" class="form-control is-invalid"
-                 [class.is-invalid]="friendForm.id().invalid()"
-                 type="text" [formField]="friendForm.id" />
+                 [class.is-invalid]="form.id().touched() && form.id().invalid()"
+                 type="text" [formField]="form.id" />
 
-          @if (friendForm.id().errors().length > 0) {
+          @if (form.id().errors().length > 0) {
           <div class="invalid-feedback">
-            @for (error of friendForm.id().errors(); track error) {
+            @for (error of form.id().errors(); track error) {
             <p>{{ error.message }}</p>
             }
           </div>
@@ -32,12 +40,12 @@
         <div class="mb-3">
           <label for="avatar" class="form-label">头像 URL</label>
           <input id="avatar" class="form-control"
-                 [class.is-invalid]="friendForm.avatar().invalid()"
-                 type="url" [formField]="friendForm.avatar" />
+                 [class.is-invalid]="form.avatar().touched() && form.avatar().invalid()"
+                 type="url" [formField]="form.avatar" />
 
-          @if (friendForm.avatar().errors().length > 0) {
+          @if (form.avatar().errors().length > 0) {
           <div class="invalid-feedback">
-            @for (error of friendForm.avatar().errors(); track error) {
+            @for (error of form.avatar().errors(); track error) {
             <p>{{ error.message }}</p>
             }
           </div>
@@ -47,12 +55,12 @@
         <div class="mb-3">
           <label for="background" class="form-label">背景色</label>
           <input id="background" class="form-control form-control-color" type="color"
-                 title="选择背景颜色" [formField]="friendForm.background" />
+                 title="选择背景颜色" [formField]="form.background" />
         </div>
 
         <div class="form-check form-switch">
           <input id="backgroundEnabled" class="form-check-input" type="checkbox"
-                 role="switch" [formField]="friendForm.backgroundEnabled">
+                 role="switch" [formField]="form.backgroundEnabled">
           <label class="form-check-label" for="backgroundEnabled">启用背景</label>
         </div>
       </div>
@@ -61,12 +69,12 @@
         <div class="mb-3">
           <label for="websiteUrl" class="form-label">网站 URL</label>
           <input id="websiteUrl" class="form-control"
-                 [class.is-invalid]="friendForm.websiteUrl().invalid()"
-                 type="url" [formField]="friendForm.websiteUrl" />
+                 [class.is-invalid]="form.websiteUrl().touched() && form.websiteUrl().invalid()"
+                 type="url" [formField]="form.websiteUrl" />
 
-          @if (friendForm.websiteUrl().errors().length > 0) {
+          @if (form.websiteUrl().errors().length > 0) {
           <div class="invalid-feedback">
-            @for (error of friendForm.websiteUrl().errors(); track error) {
+            @for (error of form.websiteUrl().errors(); track error) {
             <p>{{ error.message }}</p>
             }
           </div>
@@ -76,12 +84,12 @@
         <div class="mb-3">
           <label for="websiteTitle" class="form-label">网站标题</label>
           <input id="websiteTitle" class="form-control"
-                 [class.is-invalid]="friendForm.websiteTitle().invalid()"
-                 type="text" [formField]="friendForm.websiteTitle" />
+                 [class.is-invalid]="form.websiteTitle().touched() && form.websiteTitle().invalid()"
+                 type="text" [formField]="form.websiteTitle" />
 
-          @if (friendForm.websiteTitle().errors().length > 0) {
+          @if (form.websiteTitle().errors().length > 0) {
           <div class="invalid-feedback">
-            @for (error of friendForm.websiteTitle().errors(); track error) {
+            @for (error of form.websiteTitle().errors(); track error) {
             <p>{{ error.message }}</p>
             }
           </div>
@@ -91,12 +99,12 @@
         <div class="mb-3">
           <label for="summary" class="form-label">简介</label>
           <textarea id="summary" class="form-control"
-                    [class.is-invalid]="friendForm.summary().invalid()"
-                    rows="6" [formField]="friendForm.summary"></textarea>
+                    [class.is-invalid]="form.summary().touched() && form.summary().invalid()"
+                    rows="6" [formField]="form.summary"></textarea>
 
-          @if (friendForm.summary().errors().length > 0) {
+          @if (form.summary().errors().length > 0) {
           <div class="invalid-feedback">
-            @for (error of friendForm.summary().errors(); track error) {
+            @for (error of form.summary().errors(); track error) {
             <p>{{ error.message }}</p>
             }
           </div>
