@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Cosmos;
 using Microsoft.Azure.Functions.Worker;
-using Microsoft.Extensions.Hosting;
 using FromBodyAttribute = Microsoft.Azure.Functions.Worker.Http.FromBodyAttribute;
 
 namespace FunctionApp;
@@ -13,10 +12,9 @@ public class StateFunction
 {
     private readonly Container _container;
 
-    public StateFunction(IHostEnvironment environment, Database database)
+    public StateFunction(Database database)
     {
-        var containerId = environment.IsProduction() ? "State" : $"{environment.EnvironmentName}|State";
-        _container = database.GetContainer(containerId);
+        _container = database.GetContainer("State");
     }
 
     [Function("State_Get")]
