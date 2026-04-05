@@ -2,7 +2,7 @@
   "profiles": {
     "FunctionApp": {
       "commandName": "Project",
-      "commandLineArgs": "--port 7211",
+      "commandLineArgs": "--port 7071",
       "launchBrowser": false
     }
   }
