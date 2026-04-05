@@ -17,12 +17,12 @@ function insertOrReplace<T>(array: T[], index: number, item: T) {
 }
 
 @Component({
-  selector: 'app-editor',
+  selector: 'app-edit',
   imports: [FormRoot, FormField, RouterLink],
-  templateUrl: './editor.html',
-  styleUrl: './editor.scss',
+  templateUrl: './edit.html',
+  styleUrl: './edit.scss',
 })
-export default class Editor {
+export default class Edit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly service = inject(FriendsService);

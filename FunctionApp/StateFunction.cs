@@ -11,18 +11,13 @@ namespace FunctionApp;
 
 public class StateFunction
 {
-    private readonly IHostEnvironment _environment;
     private readonly Container _container;
 
     public StateFunction(IHostEnvironment environment, Database database)
     {
-        _environment = environment;
-        _container = database.GetContainer("State");
+        var containerId = environment.IsProduction() ? "State" : $"{environment.EnvironmentName}|State";
+        _container = database.GetContainer(containerId);
     }
-
-    private string PartitionKeyValue => _environment.IsProduction() ? "" : _environment.EnvironmentName;
-
-    private PartitionKey PartitionKey => new(PartitionKeyValue);
 
     [Function("State_Get")]
     public async Task<IActionResult> Get(
@@ -31,8 +26,8 @@ public class StateFunction
     {
         try
         {
-            var response = await _container.ReadItemAsync<StateItem>(key, PartitionKey,
-                cancellationToken: cancellationToken);
+            var response = await _container.ReadItemAsync<StateItem>(
+                key, new PartitionKey(key), cancellationToken: cancellationToken);
             var item = response.Resource;
             return new OkObjectResult(item.Content);
         }
@@ -48,16 +43,14 @@ public class StateFunction
         [HttpTrigger(AuthorizationLevel.Anonymous, "put", Route = "state/{key}")] HttpRequest req,
         string key, [FromBody] JsonElement body, CancellationToken cancellationToken = default)
     {
-        var env = PartitionKeyValue;
         var item = new StateItem
         {
             Id = key,
-            Environment = env,
             Content = body
         };
 
-        await _container.UpsertItemAsync(item, new PartitionKey(env),
-            cancellationToken: cancellationToken);
+        await _container.UpsertItemAsync(
+            item, new PartitionKey(key), cancellationToken: cancellationToken);
         return new NoContentResult();
     }
     
@@ -68,8 +61,8 @@ public class StateFunction
     {
         try
         {
-            await _container.DeleteItemAsync<StateItem>(key, PartitionKey,
-                cancellationToken: cancellationToken);
+            await _container.DeleteItemAsync<StateItem>(
+                key, new PartitionKey(key), cancellationToken: cancellationToken);
             return new NoContentResult();
         }
         catch (CosmosException ex) when (ex.StatusCode == HttpStatusCode.NotFound)

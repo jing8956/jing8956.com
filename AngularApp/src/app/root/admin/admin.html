@@ -1,6 +1,13 @@
 <div class="d-flex justify-content-between">
-  <a href="https://green-pebble-080b62400-dev.eastasia.5.azurestaticapps.net/" rel="nofollow">Dev 环境</a>
-  <p style="text-align: right">欢迎! {{ email() }} <a href="/.auth/logout">注销</a></p>
+  <div>
+    <a class="btn btn-link" routerLink="posts" routerLinkActive="active" ariaCurrentWhenActive="page">文章</a>
+    <a class="btn btn-link" routerLink="friends" routerLinkActive="active" ariaCurrentWhenActive="page">友链</a>
+  </div>
+  <div class="d-flex" style="align-items: center;">
+    欢迎! {{ email() }}
+    <a class="btn btn-link" href="/.auth/logout">注销</a>
+  </div>
+   
 </div>
 
 <router-outlet></router-outlet>

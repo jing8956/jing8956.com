@@ -1,10 +1,10 @@
 import { Component, inject, computed } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterModule } from '@angular/router';
 import SwaAuthService from '../../swa-auth-service';
 
 @Component({
   selector: 'app-admin',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterModule],
   templateUrl: './admin.html',
   styleUrl: './admin.scss',
 })
