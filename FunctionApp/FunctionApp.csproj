@@ -8,6 +8,9 @@
     <UserSecretsId>2581e776-185e-4d38-8744-90b1abd376e1</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
+    <Using Include="Microsoft.Azure.Functions.Worker.Http.FromBodyAttribute" Alias="FromBodyAttribute"/>
+  </ItemGroup>
+  <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.Azure.Functions.Worker" Version="2.51.0" />
     <!--
@@ -37,8 +40,5 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>Never</CopyToPublishDirectory>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Using Include="System.Threading.ExecutionContext" Alias="ExecutionContext" />
   </ItemGroup>
 </Project>

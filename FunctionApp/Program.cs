@@ -8,6 +8,7 @@ using Microsoft.Azure.Functions.Worker.OpenTelemetry;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Azure.Cosmos;
 using System.Text.Json;
+using FunctionApp;
 
 var builder = FunctionsApplication.CreateBuilder(args);
 
@@ -43,7 +44,16 @@ builder.Services.AddSingleton(static provider =>
 });
 builder.Services.AddSingleton(static provider => {
     var cosmos = provider.GetRequiredService<CosmosClient>();
-    return cosmos.GetDatabase("jing8956");
+    var database = cosmos.GetDatabase("jing8956");
+
+    var environment = provider.GetRequiredService<IHostEnvironment>();
+    if (!environment.IsProduction())
+    {
+        var environmentName = environment.EnvironmentName;
+        return new AppDatabase(environmentName, database);
+    }
+
+    return database;
 });
 
 builder.Build().Run();
