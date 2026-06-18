@@ -18,7 +18,7 @@ export default class ErrorPage implements OnDestroy {
 
   constructor() {
     this.meta.addTags([
-      { name: 'robots', content: 'noindex' },
+      { name: 'robots', content: 'noindex' }
     ]);
   }
 
