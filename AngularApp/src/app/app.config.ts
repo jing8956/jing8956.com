@@ -7,8 +7,6 @@ import { provideServiceWorker } from '@angular/service-worker';
 import { TitleStrategy } from '@angular/router';
 import TitleStrategyService from './title-strategy-service';
 
-import { provideMonacoEditor } from 'ngx-monaco-editor-v2';
-
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
@@ -20,7 +18,6 @@ export const appConfig: ApplicationConfig = {
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',
-    }),
-    provideMonacoEditor()
+    })
   ],
 };
