@@ -22,14 +22,14 @@
           "builder": "@angular/build:application",
           "options": {
             "loader": {
+              ".css": "text",
               ".ttf": "file"
             },
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              { "glob": "**/*", "input": "public" },
-              { "glob": "**/*", "input": "node_modules/monaco-editor/min/vs", "output": "/assets/monaco/min/vs" }
+              { "glob": "**/*", "input": "public" }
             ],
             "styles": ["src/styles.scss"]
           },
