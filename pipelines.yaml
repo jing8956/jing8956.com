@@ -31,13 +31,13 @@ stages:
         version: '26.x'
       displayName: "Install Node.js"
 
-    - script: npm ci
+    - script: npm ci --no-fund
       workingDirectory: "AngularApp"
       displayName: "npm ci"
 
-    - script: npm build --output-path $(Build.ArtifactStagingDirectory)
+    - script: npm run build --output-path $(Build.ArtifactStagingDirectory)
       workingDirectory: "AngularApp"
-      displayName: "npm build"
+      displayName: "npm run build"
 
     - task: AzureStaticWebApp@0
       displayName: Publish to Azure Static Web Apps
