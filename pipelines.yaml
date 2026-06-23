@@ -19,6 +19,7 @@ stages:
       vmImage: $(vmImageName)
     steps:
     - task: Cache@2
+      condition: false
       inputs:
         key: 'npm | "$(Agent.OS)" | AngularApp/package-lock.json'
         restoreKeys: |
