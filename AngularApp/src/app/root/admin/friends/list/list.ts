@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { map, of, catchError } from 'rxjs';
-import Entity from '../entity';
+
+import Entity from '../../../friends/DtoItem';
 import FriendsService from '../friends-service';
 
 @Component({

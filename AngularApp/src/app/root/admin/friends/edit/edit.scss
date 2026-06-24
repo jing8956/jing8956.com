@@ -1,24 +1,6 @@
 .item {
-  display: flex;
-  align-items: flex-start;
-  border: 1px solid #ccc;
-  padding: .25rem;
-  gap: .25rem;
-  width: min-content;
-}
-
-.avatar {
-  width: 10rem;
-
-  img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-}
-
-.info {
-  width: 17.5rem;
+  display: block;
+  max-width: 30rem;
 }
 
 .form {
