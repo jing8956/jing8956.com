@@ -13,14 +13,14 @@ stages:
 - stage: BuildAndDeploy
   displayName: Build And Deploy
   jobs:
-  - checkout: self
-    lfs: true
-
   - job: BuildAndDeploy
     displayName: Build And Deploy
     pool:
       vmImage: $(vmImageName)
     steps:
+    - checkout: self
+      lfs: true
+      
     - task: Cache@2
       condition: false
       inputs:
