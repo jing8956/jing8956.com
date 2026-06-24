@@ -13,6 +13,9 @@ stages:
 - stage: BuildAndDeploy
   displayName: Build And Deploy
   jobs:
+  - checkout: self
+    lfs: true
+
   - job: BuildAndDeploy
     displayName: Build And Deploy
     pool:
