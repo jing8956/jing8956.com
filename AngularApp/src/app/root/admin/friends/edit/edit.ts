@@ -1,8 +1,11 @@
-import { Component, inject, signal, computed, linkedSignal, effect } from '@angular/core';
+import { Component, inject, signal, linkedSignal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { FormRoot, FormField, disabled, form, required } from '@angular/forms/signals';
-import FriendsService from '../friends-service';
+import { FormRoot, FormField, form, required } from '@angular/forms/signals';
 import { toModel, toEntity, emptyModel } from './model';
+import { firstValueFrom } from 'rxjs';
+
+import FriendsService from '../friends-service';
+import FriendCard from '../../../friends/card/card';
 
 function insertOrReplace<T>(array: T[], index: number, item: T) {
   if (index < 0) {
@@ -18,7 +21,7 @@ function insertOrReplace<T>(array: T[], index: number, item: T) {
 
 @Component({
   selector: 'app-edit',
-  imports: [FormRoot, FormField, RouterLink],
+  imports: [FormRoot, FormField, RouterLink, FriendCard],
   templateUrl: './edit.html',
   styleUrl: './edit.scss',
 })
@@ -58,48 +61,39 @@ export default class Edit {
       required(path.websiteUrl, { message: '网站 URL 必须填写' });
       required(path.websiteTitle, { message: '网站标题必须填写' });
       required(path.summary, { message: '简介必须填写' });
-      disabled(path, () => this.service.friends.isLoading());
     },
     {
       submission: {
-        action: async () => this.submitToServer(),
+        action: async (field) => {
+          let entities = this.entities();
+
+          const model = field().value();
+          const entity = toEntity(model);
+
+          const index = this.index();
+          insertOrReplace(entities, index, entity);
+
+          const obs$ = this.service.put(entities);
+
+          try
+          {
+            const response = await firstValueFrom(obs$);
+            if (!response.ok)
+            {
+              const message = `Failed to submit friend, HTTP ${response.status}.`;
+              return {kind: 'serverError', message};
+            }
+          }
+          catch (err) {
+            console.error('Failed to submit friend', err);
+            return {kind: 'error', message: 'Failed to submit friend'};
+          }
+
+          this.router.navigate(['../'], { relativeTo: this.route });
+          return;
+        }
       }
     }
   );
-
-  private readonly submitting = signal(false);
-
-  readonly canSubmit = computed(() => {
-    if (this.submitting()) return false;
-
-    const form = this.form();
-    return form.dirty() && form.valid();
-  });
-
-  private submitToServer() {
-    this.submitting.set(true);
-
-    let entities = this.entities();
-    const entity = this.entity();
-
-    const index = this.index();
-    insertOrReplace(entities, index, entity);
-
-    this.service.put(entities)
-      .subscribe({
-        next: response => {
-          if (response.ok) {
-            this.router.navigate(['../'], { relativeTo: this.route });
-            return;
-          }
-
-          console.error('Failed to submit friend', response);
-          this.submitting.set(false);
-        },
-        error: err => {
-          console.error('Failed to submit friend', err);
-          this.submitting.set(false);
-        }
-      });
-  }
+  
 }

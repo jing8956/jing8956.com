@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, httpResource, HttpHeaders } from '@angular/common/http';
-import Entity from './entity';
+
+import Friend from '../../friends/DtoItem';
 import environment from '../../../../environments/environment';
 
 @Injectable({
@@ -10,9 +11,9 @@ export default class FriendsService {
   private readonly httpClient = inject(HttpClient);
   private endpoint = `${environment.apiUrl}/api/state/friends`;
 
-  readonly friends = httpResource<Entity[]>(() => this.endpoint, { defaultValue: [] });
+  readonly friends = httpResource<Friend[]>(() => this.endpoint, { defaultValue: [] });
 
-  put(friends: Entity[]) {
+  put(friends: Friend[]) {
     return this.httpClient.put(this.endpoint, friends, {
       headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
       observe: 'response' as const

@@ -3,28 +3,3 @@
   grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
   gap: .25rem;
 }
-
-.item {
-  display: flex;
-  align-items: flex-start;
-  border: 1px solid #ccc;
-  padding: .25rem;
-  gap: .25rem;
-}
-
-.avatar {
-  flex: 0 1 10rem;
-  max-width: 10rem;
-  min-width: 3rem;
-
-  img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-}
-
-.info {
-  flex: 1 1 17.5rem;
-  min-width: 17.5rem;
-}

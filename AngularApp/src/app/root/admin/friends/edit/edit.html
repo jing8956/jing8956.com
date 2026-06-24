@@ -6,17 +6,7 @@
 }
 @else {
 
-@let e = entity();
-<div class="item">
-  <div class="avatar">
-    <img width="512" height="512" [style.background-color]="e.background" [src]="e.avatar" [alt]="e.id + '头像'" />
-  </div>
-  <div class="info">
-    <h3>{{ e.id }}</h3>
-    <a [href]="e.websiteUrl" target="_blank">{{ e.websiteTitle }}</a>
-    <p style="white-space: pre-line;" [innerHTML]="e.summary"></p>
-  </div>
-</div>
+<app-card class="item" [dto]="entity()" />
 
 <div class="form">
   <form [formRoot]="form">
@@ -24,9 +14,8 @@
       <div class="col-md-4">
         <div class="mb-3">
           <label for="id" class="form-label">用户名</label>
-          <input id="id" class="form-control is-invalid"
-                 [class.is-invalid]="form.id().touched() && form.id().invalid()"
-                 type="text" [formField]="form.id" />
+          <input id="id" class="form-control is-invalid" [class.is-invalid]="form.id().touched() && form.id().invalid()"
+            type="text" [formField]="form.id" />
 
           @if (form.id().errors().length > 0) {
           <div class="invalid-feedback">
@@ -40,8 +29,8 @@
         <div class="mb-3">
           <label for="avatar" class="form-label">头像 URL</label>
           <input id="avatar" class="form-control"
-                 [class.is-invalid]="form.avatar().touched() && form.avatar().invalid()"
-                 type="url" [formField]="form.avatar" />
+            [class.is-invalid]="form.avatar().touched() && form.avatar().invalid()" type="url"
+            [formField]="form.avatar" />
 
           @if (form.avatar().errors().length > 0) {
           <div class="invalid-feedback">
@@ -54,13 +43,13 @@
 
         <div class="mb-3">
           <label for="background" class="form-label">背景色</label>
-          <input id="background" class="form-control form-control-color" type="color"
-                 title="选择背景颜色" [formField]="form.background" />
+          <input id="background" class="form-control form-control-color" type="color" title="选择背景颜色"
+            [formField]="form.background" />
         </div>
 
         <div class="form-check form-switch">
-          <input id="backgroundEnabled" class="form-check-input" type="checkbox"
-                 role="switch" [formField]="form.backgroundEnabled">
+          <input id="backgroundEnabled" class="form-check-input" type="checkbox" role="switch"
+            [formField]="form.backgroundEnabled">
           <label class="form-check-label" for="backgroundEnabled">启用背景</label>
         </div>
       </div>
@@ -69,8 +58,8 @@
         <div class="mb-3">
           <label for="websiteUrl" class="form-label">网站 URL</label>
           <input id="websiteUrl" class="form-control"
-                 [class.is-invalid]="form.websiteUrl().touched() && form.websiteUrl().invalid()"
-                 type="url" [formField]="form.websiteUrl" />
+            [class.is-invalid]="form.websiteUrl().touched() && form.websiteUrl().invalid()" type="url"
+            [formField]="form.websiteUrl" />
 
           @if (form.websiteUrl().errors().length > 0) {
           <div class="invalid-feedback">
@@ -84,8 +73,8 @@
         <div class="mb-3">
           <label for="websiteTitle" class="form-label">网站标题</label>
           <input id="websiteTitle" class="form-control"
-                 [class.is-invalid]="form.websiteTitle().touched() && form.websiteTitle().invalid()"
-                 type="text" [formField]="form.websiteTitle" />
+            [class.is-invalid]="form.websiteTitle().touched() && form.websiteTitle().invalid()" type="text"
+            [formField]="form.websiteTitle" />
 
           @if (form.websiteTitle().errors().length > 0) {
           <div class="invalid-feedback">
@@ -99,8 +88,8 @@
         <div class="mb-3">
           <label for="summary" class="form-label">简介</label>
           <textarea id="summary" class="form-control"
-                    [class.is-invalid]="form.summary().touched() && form.summary().invalid()"
-                    rows="6" [formField]="form.summary"></textarea>
+            [class.is-invalid]="form.summary().touched() && form.summary().invalid()" rows="6"
+            [formField]="form.summary"></textarea>
 
           @if (form.summary().errors().length > 0) {
           <div class="invalid-feedback">
@@ -112,7 +101,7 @@
         </div>
 
         <div class="d-flex gap-2">
-          <button class="btn btn-primary" type="submit" [disabled]="!canSubmit()">保存</button>
+          <button class="btn btn-primary" type="submit" [disabled]="!form().dirty()">保存</button>
           <a class="btn btn-secondary" [routerLink]="['../']">取消</a>
         </div>
       </div>

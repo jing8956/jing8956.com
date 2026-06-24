@@ -1,4 +1,4 @@
-export default interface Entity {
+export default interface DtoItem {
   id: string
   avatar: string
   background: string | undefined

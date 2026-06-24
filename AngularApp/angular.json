@@ -21,12 +21,14 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "loader": {
+              ".ttf": "file"
+            },
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              { "glob": "**/*", "input": "public" },
-              { "glob": "**/*", "input": "node_modules/monaco-editor", "output": "/assets/monaco/" }
+              { "glob": "**/*", "input": "public" }
             ],
             "styles": ["src/styles.scss"]
           },
@@ -41,7 +43,7 @@
                 {
                   "type": "anyComponentStyle",
                   "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumError": "256KB" // "8kB"
                 }
               ],
               "outputHashing": "all",

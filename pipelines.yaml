@@ -6,6 +6,7 @@ trigger:
     - dev
 
 variables:
+  npm_config_cache: $(Pipeline.Workspace)/.npm
   vmImageName: 'ubuntu-latest'
 
 stages:
@@ -17,11 +18,40 @@ stages:
     pool:
       vmImage: $(vmImageName)
     steps:
+    - checkout: self
+      lfs: true
+      
+    - task: Cache@2
+      condition: false
+      inputs:
+        key: 'npm | "$(Agent.OS)" | AngularApp/package-lock.json'
+        restoreKeys: |
+          npm | "$(Agent.OS)"
+        path: $(npm_config_cache)
+      displayName: Cache npm
+
+    - task: UseNode@1
+      inputs:
+        version: '26.x'
+      displayName: "Install Node.js"
+
+    - script: npm ci --no-fund
+      workingDirectory: "AngularApp"
+      displayName: "npm ci"
+
+    - script: npm audit --audit-level=low
+      workingDirectory: "AngularApp"
+      displayName: "npm audit"
+
+    - script: npm run build
+      workingDirectory: "AngularApp"
+      displayName: "npm run build"
+
     - task: AzureStaticWebApp@0
       displayName: Publish to Azure Static Web Apps
       inputs:
-        app_location: 'AngularApp'
-        output_location: 'dist/jing8956/browser'
+        app_location: 'AngularApp/dist/jing8956/browser'
+        output_location: ''
         api_location: 'FunctionApp'
         config_file_location: '.'
         azure_static_web_apps_api_token: '$(deployment_token)'

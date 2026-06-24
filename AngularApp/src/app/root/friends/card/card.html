@@ -1,0 +1,13 @@
+@let d = dto();
+<div class="root">
+  <div class="avatar">
+    <img width="512" height="512"
+        [style.background-color]="d.background"
+        [src]="d.avatar" [alt]="d.id + '头像'" />
+  </div>
+  <div class="info">
+    <h3>{{ d.id }}</h3>
+    <a [href]="d.websiteUrl" target="_blank">{{ d.websiteTitle }}</a>
+    <p class="summary" [innerHTML]="d.summary"></p>
+  </div>
+</div>

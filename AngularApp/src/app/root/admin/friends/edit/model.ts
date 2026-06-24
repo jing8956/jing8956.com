@@ -1,4 +1,4 @@
-import Entity from '../entity';
+import Entity from '../../../friends/DtoItem';
 
 export interface Model {
   id: string

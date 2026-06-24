@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import AdminComponent from './admin/admin';
 import swaGuard from '../swa-guard';
 
 const routes: Routes = [
@@ -8,7 +9,7 @@ const routes: Routes = [
   { path: 'settings', title: '设置', loadComponent: () => import('./settings/settings') },
   {
     path: 'admin',
-    loadComponent: () => import('./admin/admin'),
+    component: AdminComponent,
     loadChildren: () => import('./admin/admin.routes'),
     data: { requireRoles: 'administrator' },
     canActivate: [swaGuard]

@@ -16,7 +16,7 @@ export default class Redirect implements OnInit {
 
   constructor() {
     this.meta.addTags([
-      { name: 'robots', content: 'noindex' },
+      { name: 'robots', content: 'noindex' }
     ]);
   }
 
