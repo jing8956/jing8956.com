@@ -3,28 +3,14 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "start (chrome)",
-      "type": "chrome",
-      "request": "launch",
-      "preLaunchTask": "npm: start",
-      "url": "http://localhost:4200/"
-    },
-    {
-      "name": "test (chrome)",
-      "type": "chrome",
-      "request": "launch",
-      "preLaunchTask": "npm: test",
-      "url": "http://localhost:9876/debug.html"
-    },
-    {
-      "name": "start (edge)",
+      "name": "ng serve",
       "type": "msedge",
       "request": "launch",
       "preLaunchTask": "npm: start",
       "url": "http://localhost:4200/"
     },
     {
-      "name": "test (edge)",
+      "name": "ng test",
       "type": "msedge",
       "request": "launch",
       "preLaunchTask": "npm: test",

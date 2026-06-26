@@ -43,14 +43,18 @@ stages:
       workingDirectory: "AngularApp"
       displayName: "npm audit"
 
-    - script: npm run build
+    - script: npm run build lib
       workingDirectory: "AngularApp"
-      displayName: "npm run build"
+      displayName: "npm run build lib"
+
+    - script: npm run build app
+      workingDirectory: "AngularApp"
+      displayName: "npm run build app"
 
     - task: AzureStaticWebApp@0
       displayName: Publish to Azure Static Web Apps
       inputs:
-        app_location: 'AngularApp/dist/jing8956/browser'
+        app_location: 'AngularApp/dist/app/browser'
         output_location: ''
         api_location: 'FunctionApp'
         config_file_location: '.'

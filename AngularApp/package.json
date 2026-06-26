@@ -9,30 +9,30 @@
     "test": "ng test"
   },
   "private": true,
-  "packageManager": "npm@11.12.1",
+  "packageManager": "npm@11.17.0",
   "dependencies": {
-    "@angular/common": "^22.0.2",
-    "@angular/compiler": "^22.0.2",
-    "@angular/core": "^22.0.2",
-    "@angular/forms": "^22.0.2",
-    "@angular/platform-browser": "^22.0.2",
-    "@angular/router": "^22.0.2",
-    "@angular/service-worker": "^22.0.2",
-    "monaco-editor": "^0.55.1",
+    "@angular/common": "^22.0.3",
+    "@angular/compiler": "^22.0.3",
+    "@angular/core": "^22.0.3",
+    "@angular/forms": "^22.0.3",
+    "@angular/platform-browser": "^22.0.3",
+    "@angular/router": "^22.0.3",
+    "@angular/service-worker": "^22.0.3",
     "rxjs": "~7.8.2",
-    "tslib": "^2.8.1"
+    "tslib": "^2.8.1",
+    "monaco-editor": "^0.55.1"
   },
   "devDependencies": {
-    "@angular/build": "^22.0.3",
-    "@angular/cli": "^22.0.3",
-    "@angular/compiler-cli": "^22.0.2",
-    "jsdom": "^29.0.1",
-    "prettier": "^3.8.1",
+    "@angular/build": "^22.0.4",
+    "@angular/cli": "^22.0.4",
+    "@angular/compiler-cli": "^22.0.3",
+    "jsdom": "^29.1.1",
+    "ng-packagr": "^22.0.0",
+    "prettier": "^3.8.4",
     "typescript": "~6.0.3",
-    "vitest": "^4.1.2"
+    "vitest": "^4.1.9"
   },
   "overrides": {
-    "piscina": "^5.2.0",
     "esbuild": "^0.28.1",
     "@babel/core": "^7.29.7",
     "dompurify": "^3.4.11"
