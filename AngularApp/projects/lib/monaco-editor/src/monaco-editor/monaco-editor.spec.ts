@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import MonacoEditor from './monaco-editor';
+import { MonacoEditor } from './monaco-editor';
 
 describe('MonacoEditor', () => {
   let component: MonacoEditor;

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import SwaAuthService from './swa-auth-service';
+import { SwaAuthService } from './swa-auth-service';
 
 describe('SwaAuthService', () => {
   let service: SwaAuthService;

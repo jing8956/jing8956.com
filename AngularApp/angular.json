@@ -96,6 +96,11 @@
     },
     "lib": {
       "projectType": "library",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
       "root": "projects/lib",
       "sourceRoot": "projects/lib/src",
       "prefix": "lib",

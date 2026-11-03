@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import MonacoEditor from '../monaco-editor/monaco-editor';
+import { MonacoEditor } from 'lib/monaco-editor';
+
+import MonacoEnvironment from '../../../../MonacoEnvironment';
 
 @Component({
   selector: 'app-edit',
@@ -10,11 +12,10 @@ import MonacoEditor from '../monaco-editor/monaco-editor';
 })
 export default class Edit {
 
-  editorOptions = {
-    theme: 'vs',
-    language: 'html',
-  };
+  constructor() {
+    self.MonacoEnvironment = MonacoEnvironment;
+  }
 
-  code: string = '<p>Hello, world!</p>';
+  value = signal<string>('<p>Hello, world!</p>');
 
 }
