@@ -1,28 +1,43 @@
 {
   "platform": {
-    "apiRuntime": "dotnet-isolated:8.0"
+    "apiRuntime": "dotnet-isolated:10.0"
   },
   "routes": [
     {
       "route": "/api/*",
-      "methods": [ "POST", "PUT", "DELETE", "PATCH" ],
-      "allowedRoles": ["administrator"]
+      "methods": [
+        "POST",
+        "PUT",
+        "DELETE",
+        "PATCH"
+      ],
+      "allowedRoles": [
+        "administrator"
+      ]
     },
     {
       "route": "/api/*",
-      "methods": ["GET"]
+      "methods": [
+        "GET"
+      ]
     },
     {
       "route": "/assets/*.svg",
       "headers": {
-        "cache-control": "max-age=31536000, immutable"
+        "Cache-Control": "max-age=31536000, immutable"
       }
     },
     {
       "route": "/favicon.ico",
       "headers": {
-        "cache-control": "max-age=31536000, immutable",
-        "access-control-allow-origin": "*"
+        "Cache-Control": "max-age=31536000, immutable",
+        "Access-Control-Allow-Origin": "*"
+      }
+    },
+    {
+      "route": "/index.html",
+      "headers": {
+        "Cache-Control": "no-cache"
       }
     }
   ],
